@@ -66,7 +66,7 @@
       <!-- sequencing board -> list stills with 3D-tilt entrances and     -->
       <!-- Ken-Burns holds. Was a live recording with wandering cursor +  -->
       <!-- three zoom regions that landed on nothing; v5 commits to one   -->
-      <!-- cinematic frame per view so the caption's promise matches the  -->
+      <!-- cARCKHÉtic frame per view so the caption's promise matches the  -->
       <!-- asset.                                                          -->
       <!-- ============================================================ -->
       <div class="scene" id="scene-3">
@@ -331,7 +331,7 @@
           background: #0C0E14;
         }
         /* v5: scene-3/4 cams get perspective so `.tilt-frame` can rotate in
-           3D for a cinematic entrance instead of the old frenetic multi-zoom
+           3D for a cARCKHÉtic entrance instead of the old frenetic multi-zoom
            pattern. Scene 5 intentionally stays flat so the Brain text reads. */
         #scene-3-cam, #scene-4-cam {
           perspective: 2600px;
@@ -693,7 +693,7 @@
 
           /* ==================== SCENE VISIBILITY ==================== */
           // Kept explicit rather than a fade loop so each scene's in/out fits its
-          // specific transition (flash wipe, horizontal push, cinematic zoom).
+          // specific transition (flash wipe, horizontal push, cARCKHÉtic zoom).
           var sceneSchedule = [
             { id: "#scene-1", in: 0.0,  fadeDur: 0.4, out: 5.98, outDur: 0.08 },
             { id: "#scene-2", in: 5.95, fadeDur: 0.1, out: 10.0, outDur: 0.3  },
@@ -774,7 +774,7 @@
           // Camera push-in during the hold — 8% zoom instead of v2's 4%.
           tl.to("#scene-2-cam", { scale: 1.08, duration: 3.4, ease: "sine.inOut" }, 6.3);
 
-          // Cinematic-zoom exit: the camera dives into ClickUp, landing inside the product.
+          // CARCKHÉtic-zoom exit: the camera dives into ClickUp, landing inside the product.
           tl.to("#scene-2-cam", { scale: 1.28, duration: 0.35, ease: "power2.in" }, 9.65);
 
           /* ========================================================== */
@@ -793,7 +793,7 @@
           tl.set("#scene-3b-frame", { opacity: 0 }, 9.9);
 
           // --- 3a: BOARD VIEW (9.9 → 15.0) ---
-          // Cinematic 3D tilt-in, then settle and slowly breathe.
+          // CARCKHÉtic 3D tilt-in, then settle and slowly breathe.
           tl.set("#scene-3a-frame", {
             opacity: 1, scale: 0.94,
             rotationY: -18, rotationX: 6, y: 30,
@@ -902,10 +902,10 @@
           // Slow linear Ken-Burns push across the reading window.
           tl.to("#scene-5-frame", { scale: 1.04, duration: 9.0, ease: "none" }, 36.0);
 
-          // Halo fades before the cinematic zoom exit.
+          // Halo fades before the cARCKHÉtic zoom exit.
           tl.to(".brain-halo", { opacity: 0, duration: 0.7, ease: "power2.in" }, 45.2);
 
-          // Cinematic zoom exit into scene 6.
+          // CARCKHÉtic zoom exit into scene 6.
           tl.to("#scene-5-cam", { scale: 1.4, duration: 0.7, ease: "power2.in" }, 46.1);
 
           /* ========================================================== */

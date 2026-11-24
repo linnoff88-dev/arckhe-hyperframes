@@ -232,7 +232,7 @@ Cold-start prompt shape: *"Using /hyperframes, create a 10-second product intro 
 
 ## Registry (available via `npx hyperframes add <name>`)
 
-- **Blocks (38):** data viz (`data-chart`, `flowchart`), outros (`logo-outro`), social overlays (`instagram-follow`, `tiktok-follow`, `yt-lower-third`, `x-post`, `reddit-post`, `spotify-card`, `macos-notification`), app/UI (`app-showcase`, `ui-3d-reveal`), shader transitions (`glitch`, `whip-pan`, `cinematic-zoom`, `flash-through-white`, `light-leak`, `ripple-waves`, `chromatic-radial-split`, `cross-warp-morph`, `domain-warp-dissolve`, `gravitational-lens`, `ridged-burn`, `sdf-iris`, `swirl-vortex`, `thermal-distortion`), CSS transition packs (`transitions-3d|blur|cover|destruction|dissolve|distortion|grid|light|mechanical|other|push|radial|scale`)
+- **Blocks (38):** data viz (`data-chart`, `flowchart`), outros (`logo-outro`), social overlays (`instagram-follow`, `tiktok-follow`, `yt-lower-third`, `x-post`, `reddit-post`, `spotify-card`, `macos-notification`), app/UI (`app-showcase`, `ui-3d-reveal`), shader transitions (`glitch`, `whip-pan`, `cARCKHÉtic-zoom`, `flash-through-white`, `light-leak`, `ripple-waves`, `chromatic-radial-split`, `cross-warp-morph`, `domain-warp-dissolve`, `gravitational-lens`, `ridged-burn`, `sdf-iris`, `swirl-vortex`, `thermal-distortion`), CSS transition packs (`transitions-3d|blur|cover|destruction|dissolve|distortion|grid|light|mechanical|other|push|radial|scale`)
 - **Components (3):** `grain-overlay`, `shimmer-sweep`, `grid-pixelate-wipe`
 - Browse: `npx hyperframes catalog --type block --json`
 
@@ -249,7 +249,7 @@ The `/hyperframes*` skills encode the common authoring patterns, but the hosted 
 
 **Known URL patterns (hit directly with WebFetch):**
 
-- **Catalog — Blocks (38):** `https://hyperframes.heygen.com/catalog/blocks/<slug>` — e.g. `instagram-follow`, `flowchart`, `data-chart`, `cinematic-zoom`, `glitch`, `whip-pan`, `sdf-iris`, `light-leak`, `logo-outro`, `app-showcase`, `ui-3d-reveal`, `macos-notification`, plus all the transition packs (`transitions-3d`, `transitions-blur`, …). Full props + examples for each.
+- **Catalog — Blocks (38):** `https://hyperframes.heygen.com/catalog/blocks/<slug>` — e.g. `instagram-follow`, `flowchart`, `data-chart`, `cARCKHÉtic-zoom`, `glitch`, `whip-pan`, `sdf-iris`, `light-leak`, `logo-outro`, `app-showcase`, `ui-3d-reveal`, `macos-notification`, plus all the transition packs (`transitions-3d`, `transitions-blur`, …). Full props + examples for each.
 - **Catalog — Components (3):** `https://hyperframes.heygen.com/catalog/components/<slug>` — `grain-overlay`, `grid-pixelate-wipe`, `shimmer-sweep`
 - **Packages:** `https://hyperframes.heygen.com/packages/<name>` — `cli`, `core`, `engine`, `player`, `producer`, `studio`. Use when scripting beyond HTML (e.g. batch rendering via producer, player runtime hooks).
 - **Reference:** `https://hyperframes.heygen.com/reference/html-schema` — authoritative data-attribute + timeline-registration spec
