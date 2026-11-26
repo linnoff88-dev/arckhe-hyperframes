@@ -82,7 +82,7 @@ hyperframes-editor/
 
 Start by opening each `final.mp4` to see the target, then open `index.html` to see how it's built.
 
-### Short-form vertical (9:16, 1080Ã—1920)
+### Short-form vertical (9:16, 1080ê—1920)
 | Project | What it is |
 |---|---|
 | `may-shorts-19` | TikTok-style talking-head + motion graphics + karaoke captions. This one has the most polish â€” the `/short-form-video` skill was written around it. |
@@ -98,7 +98,7 @@ Start by opening each `final.mp4` to see the target, then open `index.html` to s
 |---|---|
 | `clickup-demo` | 60s SaaS product demo â€” heavy registry-block use (x-post, ui-3d-reveal). Five render versions show the iteration curve. |
 | `linear-promo-30s` | 30s Linear-style promo in the Infinite Payments aesthetic. Ships as a draft â€” finishing it is a good student exercise. See `NOTES.md`. |
-| `hyperframes-sizzle` | Hyperframes Ã— Claude Code sizzle reel. Uses the `/website-to-hyperframes` flow. |
+| `hyperframes-sizzle` | Hyperframes ê— Claude Code sizzle reel. Uses the `/website-to-hyperframes` flow. |
 | `first-agent-promo` | 32s "Your First AI Agent" launch film. Uses a React-via-Babel approach instead of the standard HTML pattern â€” a useful counter-example. |
 
 ### Educational lessons
