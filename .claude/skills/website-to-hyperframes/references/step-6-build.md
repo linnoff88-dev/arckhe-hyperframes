@@ -82,10 +82,10 @@ Every visible element must have continuous motion. A still image on a still back
 Check the storyboard's transition specification for this beat:
 
 - **CSS transition**: implement the exit animation (e.g., `y:-150, blur:30px, 0.33s power2.in`). The next composition handles its own entry.
-- **Shader transition**: no exit animation needed — the shader handles the blend. Read `skills/hyperframes/references/transitions/shader-setup.md` for the full WebGL boilerplate and `skills/hyperframes/references/transitions/shader-transitions.md` for the fragment shader. Copy the FULL boilerplate — a simplified version produces black screens.
+- **Shader transition**: no exit animation needed — the shader handles the blend. Read `skills/arckhe-hyperframes/references/transitions/shader-setup.md` for the full WebGL boilerplate and `skills/arckhe-hyperframes/references/transitions/shader-transitions.md` for the fragment shader. Copy the FULL boilerplate — a simplified version produces black screens.
 - **Hard cut**: no exit animation. The scene simply ends.
 
-For all CSS transition types and their GSAP implementations, read `skills/hyperframes/references/transitions/catalog.md`.
+For all CSS transition types and their GSAP implementations, read `skills/arckhe-hyperframes/references/transitions/catalog.md`.
 
 ### 7. Asset cross-reference
 

@@ -53,4 +53,4 @@ npx hyperframes transcribe narration.wav  # → transcript.json with word-level 
 ## Requirements
 
 - Python 3.8+ with `kokoro-onnx` and `soundfile`
-- Model downloads on first use (~311 MB + ~27 MB voices, cached in `~/.cache/hyperframes/tts/`)
+- Model downloads on first use (~311 MB + ~27 MB voices, cached in `~/.cache/arckhe-hyperframes/tts/`)

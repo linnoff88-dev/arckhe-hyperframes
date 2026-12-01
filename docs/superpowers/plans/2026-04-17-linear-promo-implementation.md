@@ -113,7 +113,7 @@ Path: `video-projects/linear-promo-30s/hyperframes.json`
 ```json
 {
   "$schema": "https://hyperframes.heygen.com/schema/hyperframes.json",
-  "registry": "https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry",
+  "registry": "https://raw.githubusercontent.com/heygen-com/arckhe-hyperframes/main/registry",
   "paths": {
     "blocks": "compositions",
     "components": "compositions/components",
