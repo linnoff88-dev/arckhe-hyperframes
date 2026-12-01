@@ -1,5 +1,3 @@
-**Idiomas:** [Português](README.pt.md)
-
 [![arckhe-hyperframes — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-hyperframes/)
 
 # Hyperframes Editor — Student Edition
