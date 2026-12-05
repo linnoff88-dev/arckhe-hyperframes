@@ -1,193 +1,35 @@
-<template id="v02-data-chart-template">
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
-  <div
-    data-composition-id="v02-data-chart"
-    data-start="0"
-    data-duration="7"
-    data-width="1920"
-    data-height="1080"
-  >
-    <div class="v02-root">
-      <div class="v02-grid"></div>
-
-      <div class="v02-header">
-        <div class="v02-kicker">EDIT TIME COMPARISON</div>
-        <div class="v02-title">Hours to ship a <span class="v02-accent">90-second video</span></div>
-      </div>
-
-      <div class="v02-chart">
-        <div class="v02-row" data-row="0">
-          <div class="v02-label">PREMIERE PRO</div>
-          <div class="v02-bar-wrap"><div class="v02-bar" data-w="92"></div><div class="v02-val">6.5 hrs</div></div>
-        </div>
-        <div class="v02-row" data-row="1">
-          <div class="v02-label">FINAL CUT</div>
-          <div class="v02-bar-wrap"><div class="v02-bar" data-w="78"></div><div class="v02-val">5.5 hrs</div></div>
-        </div>
-        <div class="v02-row" data-row="2">
-          <div class="v02-label">AFTER EFFECTS</div>
-          <div class="v02-bar-wrap"><div class="v02-bar" data-w="100"></div><div class="v02-val">7.0 hrs</div></div>
-        </div>
-        <div class="v02-row v02-row-hero" data-row="3">
-          <div class="v02-label">HYPERFRAMES</div>
-          <div class="v02-bar-wrap"><div class="v02-bar v02-bar-hero" data-w="3"></div><div class="v02-val v02-val-hero">~13 min</div></div>
-        </div>
-      </div>
-
-      <div class="v02-footer">
-        <div class="v02-stamp" id="v02-stamp">0 TIMELINE EDITS · 1 PROMPT · 1 RENDER</div>
-      </div>
-    </div>
-
-    <style>
-      [data-composition-id="v02-data-chart"] {
-        position: absolute;
-        inset: 0;
-        overflow: hidden;
-      }
-      [data-composition-id="v02-data-chart"] .v02-root {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(160deg, #faf9f5 0%, #f0eee6 100%);
-        padding: 110px 140px 80px;
-        box-sizing: border-box;
-      }
-      [data-composition-id="v02-data-chart"] .v02-grid {
-        position: absolute;
-        inset: 0;
-        background-image:
-          linear-gradient(rgba(20,20,19,0.04) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(20,20,19,0.04) 1px, transparent 1px);
-        background-size: 40px 40px;
-        pointer-events: none;
-      }
-      [data-composition-id="v02-data-chart"] .v02-header {
-        margin-bottom: 60px;
-        opacity: 0;
-      }
-      [data-composition-id="v02-data-chart"] .v02-kicker {
-        font-family: "Roboto Mono", monospace;
-        font-size: 20px;
-        font-weight: 500;
-        letter-spacing: 0.32em;
-        color: #5e5d59;
-        margin-bottom: 18px;
-      }
-      [data-composition-id="v02-data-chart"] .v02-title {
-        font-family: "Montserrat", sans-serif;
-        font-weight: 900;
-        font-size: 82px;
-        line-height: 1.05;
-        letter-spacing: -0.02em;
-        color: #141413;
-      }
-      [data-composition-id="v02-data-chart"] .v02-accent {
-        color: #c6613f;
-        font-style: italic;
-        font-weight: 800;
-      }
-      [data-composition-id="v02-data-chart"] .v02-chart {
-        display: flex;
-        flex-direction: column;
-        gap: 22px;
-      }
-      [data-composition-id="v02-data-chart"] .v02-row {
-        display: flex;
-        align-items: center;
-        gap: 36px;
-        opacity: 0;
-      }
-      [data-composition-id="v02-data-chart"] .v02-label {
-        width: 360px;
-        font-family: "Roboto Mono", monospace;
-        font-weight: 700;
-        font-size: 26px;
-        letter-spacing: 0.1em;
-        color: #3d3d3a;
-        text-align: right;
-      }
-      [data-composition-id="v02-data-chart"] .v02-row-hero .v02-label {
-        color: #141413;
-        font-weight: 700;
-      }
-      [data-composition-id="v02-data-chart"] .v02-bar-wrap {
-        flex: 1;
-        display: flex;
-        align-items: center;
-        gap: 22px;
-        height: 56px;
-      }
-      [data-composition-id="v02-data-chart"] .v02-bar {
-        height: 100%;
-        width: 0%;
-        background: linear-gradient(90deg, #b0aea5 0%, #8a887f 100%);
-        border-radius: 4px;
-      }
-      [data-composition-id="v02-data-chart"] .v02-bar-hero {
-        background: linear-gradient(90deg, #f09025 0%, #ff6b00 100%);
-        box-shadow: 0 0 30px rgba(240,144,37,0.45), 0 0 0 1px rgba(240,144,37,0.35);
-      }
-      [data-composition-id="v02-data-chart"] .v02-val {
-        font-family: "Montserrat", sans-serif;
-        font-weight: 800;
-        font-size: 34px;
-        color: #3d3d3a;
-        opacity: 0;
-      }
-      [data-composition-id="v02-data-chart"] .v02-val-hero {
-        color: #c6613f;
-        font-size: 42px;
-      }
-      [data-composition-id="v02-data-chart"] .v02-footer {
-        position: absolute;
-        bottom: 60px;
-        left: 140px;
-      }
-      [data-composition-id="v02-data-chart"] .v02-stamp {
-        font-family: "Roboto Mono", monospace;
-        font-weight: 700;
-        font-size: 22px;
-        letter-spacing: 0.28em;
-        color: #141413;
-        padding: 14px 24px;
-        background: #141413;
-        color: #faf9f5;
-        display: inline-block;
-        opacity: 0;
-        transform: scale(0.94);
-      }
-    
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-
-    <script>
-      (function () {
+<script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script><template id="v02-data-chart-template"> <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script> <div data-composition-id="v02-data-chart" data-start="0" data-duration="7" data-width="1920" data-height="1080"> <div class="v02-root"> <div class="v02-grid"></div> <div class="v02-header"> <div class="v02-kicker">EDIT TIME COMPARISON</div> <div class="v02-title">Hours to ship a <span class="v02-accent">90-second video</span></div> </div> <div class="v02-chart"> <div class="v02-row" data-row="0"> <div class="v02-label">PREMIERE PRO</div> <div class="v02-bar-wrap"><div class="v02-bar" data-w="92"></div><div class="v02-val">6.5 hrs</div></div> </div> <div class="v02-row" data-row="1"> <div class="v02-label">FINAL CUT</div> <div class="v02-bar-wrap"><div class="v02-bar" data-w="78"></div><div class="v02-val">5.5 hrs</div></div> </div> <div class="v02-row" data-row="2"> <div class="v02-label">AFTER EFFECTS</div> <div class="v02-bar-wrap"><div class="v02-bar" data-w="100"></div><div class="v02-val">7.0 hrs</div></div> </div> <div class="v02-row v02-row-hero" data-row="3"> <div class="v02-label">HYPERFRAMES</div> <div class="v02-bar-wrap"><div class="v02-bar v02-bar-hero" data-w="3"></div><div class="v02-val v02-val-hero">~13 min</div></div> </div> </div> <div class="v02-footer"> <div class="v02-stamp" id="v02-stamp">0 TIMELINE EDITS · 1 PROMPT · 1 RENDER</div> </div> </div> <style>[data-composition-id=v02-data-chart]{position:absolute;inset:0;overflow:hidden}[data-composition-id=v02-data-chart] .v02-root{position:absolute;inset:0;background:linear-gradient(160deg,#faf9f5 0,#f0eee6 100%);padding:110px 140px 80px;box-sizing:border-box}[data-composition-id=v02-data-chart] .v02-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(20,20,19,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,19,.04) 1px,transparent 1px);background-size:40px 40px;pointer-events:none}[data-composition-id=v02-data-chart] .v02-header{margin-bottom:60px;opacity:0}[data-composition-id=v02-data-chart] .v02-kicker{font-family:"Roboto Mono",monospace;font-size:20px;font-weight:500;letter-spacing:.32em;color:#5e5d59;margin-bottom:18px}[data-composition-id=v02-data-chart] .v02-title{font-family:Montserrat,sans-serif;font-weight:900;font-size:82px;line-height:1.05;letter-spacing:-.02em;color:#141413}[data-composition-id=v02-data-chart] .v02-accent{color:#c6613f;font-style:italic;font-weight:800}[data-composition-id=v02-data-chart] .v02-chart{display:flex;flex-direction:column;gap:22px}[data-composition-id=v02-data-chart] .v02-row{display:flex;align-items:center;gap:36px;opacity:0}[data-composition-id=v02-data-chart] .v02-label{width:360px;font-family:"Roboto Mono",monospace;font-weight:700;font-size:26px;letter-spacing:.1em;color:#3d3d3a;text-align:right}[data-composition-id=v02-data-chart] .v02-row-hero .v02-label{color:#141413;font-weight:700}[data-composition-id=v02-data-chart] .v02-bar-wrap{flex:1;display:flex;align-items:center;gap:22px;height:56px}[data-composition-id=v02-data-chart] .v02-bar{height:100%;width:0%;background:linear-gradient(90deg,#b0aea5 0,#8a887f 100%);border-radius:4px}[data-composition-id=v02-data-chart] .v02-bar-hero{background:linear-gradient(90deg,#f09025 0,#ff6b00 100%);box-shadow:0 0 30px rgba(240,144,37,.45),0 0 0 1px rgba(240,144,37,.35)}[data-composition-id=v02-data-chart] .v02-val{font-family:Montserrat,sans-serif;font-weight:800;font-size:34px;color:#3d3d3a;opacity:0}[data-composition-id=v02-data-chart] .v02-val-hero{color:#c6613f;font-size:42px}[data-composition-id=v02-data-chart] .v02-footer{position:absolute;bottom:60px;left:140px}[data-composition-id=v02-data-chart] .v02-stamp{font-family:"Roboto Mono",monospace;font-weight:700;font-size:22px;letter-spacing:.28em;color:#141413;padding:14px 24px;background:#141413;color:#faf9f5;display:inline-block;opacity:0;transform:scale(.94)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <script> (function () {
         window.__timelines = window.__timelines || {};
         const tl = gsap.timeline({ paused: true });
         const root = '[data-composition-id="v02-data-chart"]';
@@ -217,7 +59,4 @@
         tl.to(`${root} .v02-root`, { opacity: 0.92, duration: 0.3 }, 6.6);
 
         window.__timelines["v02-data-chart"] = tl;
-      })();
-    </script>
-  </div>
-</template>
+      })(); </script> </div> </template> 

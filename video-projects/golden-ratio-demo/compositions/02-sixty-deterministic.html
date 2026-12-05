@@ -1,209 +1,35 @@
-<!--
-  Section 02 — 60% DETERMINISTIC LOGIC
-  Local 0-7.06 · Master 8.20-15.26
-  Anchors (local):  0.00 whip-in · 3.40 "60" · 6.02 "deterministic" · 6.62 "logic"
--->
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
-
-<div
-  id="s02-root"
-  data-composition-id="s02-sixty"
-  data-start="0"
-  data-duration="7.06"
-  data-width="1920"
-  data-height="1080"
-  style="position: absolute; inset: 0;"
->
-  <style>
-    [data-composition-id="s02-sixty"] .badge {
-      position: absolute;
-      top: 62px;
-      right: 64px;
-      padding: 14px 22px;
-      background: rgba(7, 18, 28, 0.78);
-      border: 1px solid rgba(55, 189, 248, 0.38);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-radius: 999px;
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+<script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
     }
-    [data-composition-id="s02-sixty"] .badge .b-num {
-      font-family: "Roboto Mono", monospace;
-      font-weight: 700;
-      font-size: 22px;
-      color: #37bdf8;
-      letter-spacing: 0.06em;
-    }
-    [data-composition-id="s02-sixty"] .badge .b-dot {
-      width: 6px; height: 6px;
-      background: #37bdf8;
-      border-radius: 50%;
-      display: inline-block;
-      align-self: center;
-      box-shadow: 0 0 10px rgba(55, 189, 248, 0.85);
-    }
-    [data-composition-id="s02-sixty"] .badge .b-label {
-      font-family: "Montserrat", sans-serif;
-      font-weight: 800;
-      font-size: 20px;
-      color: #ffffff;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    [data-composition-id="s02-sixty"] .pct-card {
-      position: absolute;
-      left: 110px;
-      top: 220px;
-      width: 620px;
-    }
-    [data-composition-id="s02-sixty"] .pct-num {
-      font-family: "Montserrat", sans-serif;
-      font-weight: 900;
-      font-size: 280px;
-      line-height: 0.85;
-      letter-spacing: -0.04em;
-      background: linear-gradient(180deg, #ffffff 0%, #b8d4ee 55%, #5ba4c0 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      text-shadow:
-        0 0 50px rgba(55, 189, 248, 0.55),
-        0 0 100px rgba(55, 189, 248, 0.22);
-      filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.55));
-      opacity: 0;
-    }
-    [data-composition-id="s02-sixty"] .pct-label {
-      font-family: "Roboto Mono", monospace;
-      font-weight: 700;
-      font-size: 32px;
-      letter-spacing: 0.24em;
-      color: #37bdf8;
-      text-transform: uppercase;
-      margin-top: 16px;
-      opacity: 0;
-      text-shadow: 0 0 18px rgba(55, 189, 248, 0.5);
-    }
-    [data-composition-id="s02-sixty"] .pct-sublabel {
-      font-family: "Montserrat", sans-serif;
-      font-weight: 500;
-      font-size: 22px;
-      color: rgba(255, 255, 255, 0.75);
-      margin-top: 14px;
-      opacity: 0;
-      max-width: 520px;
-      line-height: 1.4;
-    }
-
-    /* Mini progress bar under the card showing 60/30/10 with current cell bright */
-    [data-composition-id="s02-sixty"] .progress {
-      position: absolute;
-      left: 60px;
-      top: 760px;
-      width: 620px;
-      display: flex;
-      gap: 6px;
-      opacity: 0;
-    }
-    [data-composition-id="s02-sixty"] .progress .cell {
-      height: 10px;
-      border-radius: 2px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-    [data-composition-id="s02-sixty"] .progress .cell.c60 { flex: 60; }
-    [data-composition-id="s02-sixty"] .progress .cell.c30 { flex: 30; }
-    [data-composition-id="s02-sixty"] .progress .cell.c10 { flex: 10; }
-    [data-composition-id="s02-sixty"] .progress .cell.active {
-      background: #37bdf8;
-      border-color: #37bdf8;
-      box-shadow: 0 0 20px rgba(55, 189, 248, 0.8);
-    }
-    [data-composition-id="s02-sixty"] .progress-labels {
-      position: absolute;
-      left: 60px;
-      top: 790px;
-      width: 620px;
-      display: flex;
-      gap: 6px;
-      opacity: 0;
-    }
-    [data-composition-id="s02-sixty"] .progress-labels .lbl {
-      font-family: "Roboto Mono", monospace;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      color: rgba(255, 255, 255, 0.45);
-      text-transform: uppercase;
-    }
-    [data-composition-id="s02-sixty"] .progress-labels .lbl.active {
-      color: #37bdf8;
-    }
-    [data-composition-id="s02-sixty"] .progress-labels .lbl.c60 { flex: 60; }
-    [data-composition-id="s02-sixty"] .progress-labels .lbl.c30 { flex: 30; }
-    [data-composition-id="s02-sixty"] .progress-labels .lbl.c10 { flex: 10; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-
-  <!-- Upper-right badge -->
-  <div class="badge">
-    <span class="b-num">01</span>
-    <span class="b-dot"></span>
-    <span class="b-label">DETERMINISTIC</span>
-  </div>
-
-  <!-- Main percentage card -->
-  <div class="pct-card">
-    <div class="pct-num">60%</div>
-    <div class="pct-label">DETERMINISTIC LOGIC</div>
-    <div class="pct-sublabel">Plain code, API calls, if/else. No model in the loop.</div>
-  </div>
-
-  <!-- Proportion bar + labels -->
-  <div class="progress">
-    <div class="cell c60 active"></div>
-    <div class="cell c30"></div>
-    <div class="cell c10"></div>
-  </div>
-  <div class="progress-labels">
-    <div class="lbl c60 active">60 · LOGIC</div>
-    <div class="lbl c30">30 · AI</div>
-    <div class="lbl c10">10 · HUMAN</div>
-  </div>
-
-  <script>
-    (function () {
+  })(); </script> <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script> <div id="s02-root" data-composition-id="s02-sixty" data-start="0" data-duration="7.06" data-width="1920" data-height="1080" style="position:absolute;inset:0"> <style>[data-composition-id=s02-sixty] .badge{position:absolute;top:62px;right:64px;padding:14px 22px;background:rgba(7,18,28,.78);border:1px solid rgba(55,189,248,.38);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;display:flex;align-items:baseline;gap:12px;box-shadow:0 10px 40px rgba(0,0,0,.5)}[data-composition-id=s02-sixty] .badge .b-num{font-family:"Roboto Mono",monospace;font-weight:700;font-size:22px;color:#37bdf8;letter-spacing:.06em}[data-composition-id=s02-sixty] .badge .b-dot{width:6px;height:6px;background:#37bdf8;border-radius:50%;display:inline-block;align-self:center;box-shadow:0 0 10px rgba(55,189,248,.85)}[data-composition-id=s02-sixty] .badge .b-label{font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;color:#fff;letter-spacing:.14em;text-transform:uppercase}[data-composition-id=s02-sixty] .pct-card{position:absolute;left:110px;top:220px;width:620px}[data-composition-id=s02-sixty] .pct-num{font-family:Montserrat,sans-serif;font-weight:900;font-size:280px;line-height:.85;letter-spacing:-.04em;background:linear-gradient(180deg,#fff 0,#b8d4ee 55%,#5ba4c0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 50px rgba(55,189,248,.55),0 0 100px rgba(55,189,248,.22);filter:drop-shadow(0 10px 30px rgba(0, 0, 0, .55));opacity:0}[data-composition-id=s02-sixty] .pct-label{font-family:"Roboto Mono",monospace;font-weight:700;font-size:32px;letter-spacing:.24em;color:#37bdf8;text-transform:uppercase;margin-top:16px;opacity:0;text-shadow:0 0 18px rgba(55,189,248,.5)}[data-composition-id=s02-sixty] .pct-sublabel{font-family:Montserrat,sans-serif;font-weight:500;font-size:22px;color:rgba(255,255,255,.75);margin-top:14px;opacity:0;max-width:520px;line-height:1.4}[data-composition-id=s02-sixty] .progress{position:absolute;left:60px;top:760px;width:620px;display:flex;gap:6px;opacity:0}[data-composition-id=s02-sixty] .progress .cell{height:10px;border-radius:2px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}[data-composition-id=s02-sixty] .progress .cell.c60{flex:60}[data-composition-id=s02-sixty] .progress .cell.c30{flex:30}[data-composition-id=s02-sixty] .progress .cell.c10{flex:10}[data-composition-id=s02-sixty] .progress .cell.active{background:#37bdf8;border-color:#37bdf8;box-shadow:0 0 20px rgba(55,189,248,.8)}[data-composition-id=s02-sixty] .progress-labels{position:absolute;left:60px;top:790px;width:620px;display:flex;gap:6px;opacity:0}[data-composition-id=s02-sixty] .progress-labels .lbl{font-family:"Roboto Mono",monospace;font-size:13px;font-weight:500;letter-spacing:.14em;color:rgba(255,255,255,.45);text-transform:uppercase}[data-composition-id=s02-sixty] .progress-labels .lbl.active{color:#37bdf8}[data-composition-id=s02-sixty] .progress-labels .lbl.c60{flex:60}[data-composition-id=s02-sixty] .progress-labels .lbl.c30{flex:30}[data-composition-id=s02-sixty] .progress-labels .lbl.c10{flex:10}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <div class="badge"> <span class="b-num">01</span> <span class="b-dot"></span> <span class="b-label">DETERMINISTIC</span> </div> <div class="pct-card"> <div class="pct-num">60%</div> <div class="pct-label">DETERMINISTIC LOGIC</div> <div class="pct-sublabel">Plain code, API calls, if/else. No model in the loop.</div> </div> <div class="progress"> <div class="cell c60 active"></div> <div class="cell c30"></div> <div class="cell c10"></div> </div> <div class="progress-labels"> <div class="lbl c60 active">60 · LOGIC</div> <div class="lbl c30">30 · AI</div> <div class="lbl c10">10 · HUMAN</div> </div> <script> (function () {
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
 
@@ -256,6 +82,4 @@
 
       tl.to({}, { duration: 7.06 }, 0);
       window.__timelines["s02-sixty"] = tl;
-    })();
-  </script>
-</div>
+    })(); </script> </div> 

@@ -107,7 +107,7 @@
 - Faint circuit-trace SVG lines emit from behind phone, animating `stroke-dasharray` reveal.
 - Background drifts: subtle parallax shift of ambient grid (scene wrapper: `x: 0 → -20` over 6s linear).
 
-**Motion language:** CARCKHÉtic 3D reveal — the camera "finds" the phone in space, then the headline punches in separately.
+**Motion language:** Cinematic 3D reveal — the camera "finds" the phone in space, then the headline punches in separately.
 
 **Eases used:** `expo.out` (rotate), `power4.out` (headline), `sine.inOut` (pulse), `power2.out` (circuit stroke). (4 distinct)
 

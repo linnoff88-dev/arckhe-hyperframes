@@ -1,219 +1,35 @@
-<template id="v08-caption-sync-template">
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
-  <div
-    data-composition-id="v08-caption-sync"
-    data-start="0"
-    data-duration="7"
-    data-width="1920"
-    data-height="1080"
-  >
-    <div class="v08-root">
-      <div class="v08-grid"></div>
-
-      <div class="v08-kicker" id="v08-kicker">TRANSCRIBE. SYNC. SHIP.</div>
-
-      <!-- Left: Waveform mock -->
-      <div class="v08-wave" id="v08-wave">
-        <div class="v08-wave-label">narration.wav</div>
-        <div class="v08-wave-bars" id="v08-wave-bars"></div>
-        <div class="v08-wave-playhead" id="v08-wave-playhead"></div>
-      </div>
-
-      <!-- Right: JSON transcript panel -->
-      <div class="v08-json" id="v08-json">
-        <div class="v08-json-label">transcript.json</div>
-        <div class="v08-json-body" id="v08-json-body"><span class="v08-json-brace">[</span></div>
-      </div>
-
-      <!-- Center: Caption display -->
-      <div class="v08-caption" id="v08-caption">
-        <span class="v08-word" data-idx="0">Video</span>
-        <span class="v08-word" data-idx="1">editing</span>
-        <span class="v08-word" data-idx="2">used</span>
-        <span class="v08-word" data-idx="3">to</span>
-        <span class="v08-word" data-idx="4">take</span>
-        <span class="v08-word v08-word-emph" data-idx="5">hours.</span>
-        <br/>
-        <span class="v08-word" data-idx="6">Now</span>
-        <span class="v08-word" data-idx="7">it</span>
-        <span class="v08-word" data-idx="8">takes</span>
-        <span class="v08-word v08-word-emph" data-idx="9">one</span>
-        <span class="v08-word v08-word-emph" data-idx="10">prompt.</span>
-      </div>
-    </div>
-
-    <style>
-      [data-composition-id="v08-caption-sync"] {
-        position: absolute;
-        inset: 0;
-        overflow: hidden;
-      }
-      [data-composition-id="v08-caption-sync"] .v08-root {
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(ellipse 80% 70% at 50% 50%, #0f2033 0%, #07121c 65%, #030812 100%);
-      }
-      [data-composition-id="v08-caption-sync"] .v08-grid {
-        position: absolute;
-        inset: 0;
-        background-image:
-          linear-gradient(rgba(55,189,248,0.04) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(55,189,248,0.04) 1px, transparent 1px);
-        background-size: 80px 80px;
-      }
-      [data-composition-id="v08-caption-sync"] .v08-kicker {
-        position: absolute;
-        top: 70px;
-        left: 50%;
-        transform: translateX(-50%);
-        font-family: "Roboto Mono", monospace;
-        font-weight: 700;
-        font-size: 26px;
-        letter-spacing: 0.38em;
-        color: #37bdf8;
-        opacity: 0;
-      }
-      [data-composition-id="v08-caption-sync"] .v08-wave {
-        position: absolute;
-        bottom: 120px;
-        left: 80px;
-        width: 520px;
-        background: rgba(13,32,49,0.7);
-        border: 1px solid rgba(55,189,248,0.25);
-        border-radius: 12px;
-        padding: 24px 22px 28px;
-        opacity: 0;
-      }
-      [data-composition-id="v08-caption-sync"] .v08-wave-label {
-        font-family: "Roboto Mono", monospace;
-        font-weight: 500;
-        font-size: 18px;
-        letter-spacing: 0.22em;
-        color: #96a2b6;
-        margin-bottom: 18px;
-      }
-      [data-composition-id="v08-caption-sync"] .v08-wave-bars {
-        display: flex;
-        align-items: center;
-        gap: 3px;
-        height: 88px;
-        position: relative;
-      }
-      [data-composition-id="v08-caption-sync"] .v08-wave-bar {
-        flex: 1;
-        background: #37bdf8;
-        border-radius: 2px;
-        opacity: 0.45;
-      }
-      [data-composition-id="v08-caption-sync"] .v08-wave-playhead {
-        position: absolute;
-        top: 60px;
-        bottom: 28px;
-        left: 22px;
-        width: 3px;
-        background: #f09025;
-        box-shadow: 0 0 12px #f09025;
-        opacity: 0;
-      }
-      [data-composition-id="v08-caption-sync"] .v08-json {
-        position: absolute;
-        bottom: 120px;
-        right: 80px;
-        width: 520px;
-        background: rgba(13,32,49,0.7);
-        border: 1px solid rgba(55,189,248,0.25);
-        border-radius: 12px;
-        padding: 24px 22px;
-        max-height: 420px;
-        overflow: hidden;
-        opacity: 0;
-      }
-      [data-composition-id="v08-caption-sync"] .v08-json-label {
-        font-family: "Roboto Mono", monospace;
-        font-weight: 500;
-        font-size: 18px;
-        letter-spacing: 0.22em;
-        color: #96a2b6;
-        margin-bottom: 14px;
-      }
-      [data-composition-id="v08-caption-sync"] .v08-json-body {
-        font-family: "Roboto Mono", monospace;
-        font-size: 15px;
-        line-height: 1.45;
-        color: #8cd0ff;
-        white-space: pre-wrap;
-      }
-      [data-composition-id="v08-caption-sync"] .v08-json-brace { color: #f09025; }
-      [data-composition-id="v08-caption-sync"] .v08-json-entry { opacity: 0; }
-      [data-composition-id="v08-caption-sync"] .v08-json-key { color: #c6613f; }
-      [data-composition-id="v08-caption-sync"] .v08-json-num { color: #f09025; }
-      [data-composition-id="v08-caption-sync"] .v08-json-str { color: #8cd0ff; }
-
-      [data-composition-id="v08-caption-sync"] .v08-caption {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -60%);
-        width: 1400px;
-        text-align: center;
-        font-family: "Montserrat", sans-serif;
-        font-weight: 900;
-        font-size: 96px;
-        line-height: 1.15;
-        letter-spacing: -0.01em;
-      }
-      [data-composition-id="v08-caption-sync"] .v08-word {
-        display: inline-block;
-        margin: 0 10px;
-        color: #4a5568;
-        opacity: 0.5;
-        transition: none;
-      }
-      [data-composition-id="v08-caption-sync"] .v08-word.active {
-        color: #f09025;
-        opacity: 1;
-        text-shadow: 0 0 30px rgba(240,144,37,0.6);
-        transform: scale(1.04);
-      }
-      [data-composition-id="v08-caption-sync"] .v08-word.past {
-        color: #f5f7fa;
-        opacity: 0.95;
-      }
-      [data-composition-id="v08-caption-sync"] .v08-word-emph.active {
-        font-size: 108px;
-      }
-    
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-
-    <script>
-      (function () {
+<script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script><template id="v08-caption-sync-template"> <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script> <div data-composition-id="v08-caption-sync" data-start="0" data-duration="7" data-width="1920" data-height="1080"> <div class="v08-root"> <div class="v08-grid"></div> <div class="v08-kicker" id="v08-kicker">TRANSCRIBE. SYNC. SHIP.</div> <div class="v08-wave" id="v08-wave"> <div class="v08-wave-label">narration.wav</div> <div class="v08-wave-bars" id="v08-wave-bars"></div> <div class="v08-wave-playhead" id="v08-wave-playhead"></div> </div> <div class="v08-json" id="v08-json"> <div class="v08-json-label">transcript.json</div> <div class="v08-json-body" id="v08-json-body"><span class="v08-json-brace">[</span></div> </div> <div class="v08-caption" id="v08-caption"> <span class="v08-word" data-idx="0">Video</span> <span class="v08-word" data-idx="1">editing</span> <span class="v08-word" data-idx="2">used</span> <span class="v08-word" data-idx="3">to</span> <span class="v08-word" data-idx="4">take</span> <span class="v08-word v08-word-emph" data-idx="5">hours.</span> <br> <span class="v08-word" data-idx="6">Now</span> <span class="v08-word" data-idx="7">it</span> <span class="v08-word" data-idx="8">takes</span> <span class="v08-word v08-word-emph" data-idx="9">one</span> <span class="v08-word v08-word-emph" data-idx="10">prompt.</span> </div> </div> <style>[data-composition-id=v08-caption-sync]{position:absolute;inset:0;overflow:hidden}[data-composition-id=v08-caption-sync] .v08-root{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 50%,#0f2033 0,#07121c 65%,#030812 100%)}[data-composition-id=v08-caption-sync] .v08-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(55,189,248,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(55,189,248,.04) 1px,transparent 1px);background-size:80px 80px}[data-composition-id=v08-caption-sync] .v08-kicker{position:absolute;top:70px;left:50%;transform:translateX(-50%);font-family:"Roboto Mono",monospace;font-weight:700;font-size:26px;letter-spacing:.38em;color:#37bdf8;opacity:0}[data-composition-id=v08-caption-sync] .v08-wave{position:absolute;bottom:120px;left:80px;width:520px;background:rgba(13,32,49,.7);border:1px solid rgba(55,189,248,.25);border-radius:12px;padding:24px 22px 28px;opacity:0}[data-composition-id=v08-caption-sync] .v08-wave-label{font-family:"Roboto Mono",monospace;font-weight:500;font-size:18px;letter-spacing:.22em;color:#96a2b6;margin-bottom:18px}[data-composition-id=v08-caption-sync] .v08-wave-bars{display:flex;align-items:center;gap:3px;height:88px;position:relative}[data-composition-id=v08-caption-sync] .v08-wave-bar{flex:1;background:#37bdf8;border-radius:2px;opacity:.45}[data-composition-id=v08-caption-sync] .v08-wave-playhead{position:absolute;top:60px;bottom:28px;left:22px;width:3px;background:#f09025;box-shadow:0 0 12px #f09025;opacity:0}[data-composition-id=v08-caption-sync] .v08-json{position:absolute;bottom:120px;right:80px;width:520px;background:rgba(13,32,49,.7);border:1px solid rgba(55,189,248,.25);border-radius:12px;padding:24px 22px;max-height:420px;overflow:hidden;opacity:0}[data-composition-id=v08-caption-sync] .v08-json-label{font-family:"Roboto Mono",monospace;font-weight:500;font-size:18px;letter-spacing:.22em;color:#96a2b6;margin-bottom:14px}[data-composition-id=v08-caption-sync] .v08-json-body{font-family:"Roboto Mono",monospace;font-size:15px;line-height:1.45;color:#8cd0ff;white-space:pre-wrap}[data-composition-id=v08-caption-sync] .v08-json-brace{color:#f09025}[data-composition-id=v08-caption-sync] .v08-json-entry{opacity:0}[data-composition-id=v08-caption-sync] .v08-json-key{color:#c6613f}[data-composition-id=v08-caption-sync] .v08-json-num{color:#f09025}[data-composition-id=v08-caption-sync] .v08-json-str{color:#8cd0ff}[data-composition-id=v08-caption-sync] .v08-caption{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);width:1400px;text-align:center;font-family:Montserrat,sans-serif;font-weight:900;font-size:96px;line-height:1.15;letter-spacing:-.01em}[data-composition-id=v08-caption-sync] .v08-word{display:inline-block;margin:0 10px;color:#4a5568;opacity:.5;transition:none}[data-composition-id=v08-caption-sync] .v08-word.active{color:#f09025;opacity:1;text-shadow:0 0 30px rgba(240,144,37,.6);transform:scale(1.04)}[data-composition-id=v08-caption-sync] .v08-word.past{color:#f5f7fa;opacity:.95}[data-composition-id=v08-caption-sync] .v08-word-emph.active{font-size:108px}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <script> (function () {
         window.__timelines = window.__timelines || {};
         const tl = gsap.timeline({ paused: true });
         const root = '[data-composition-id="v08-caption-sync"]';
@@ -310,7 +126,4 @@
         tl.to(`${root} .v08-caption`, { scale: 1.02, duration: 0.5, ease: "power2.out" }, 5.6);
 
         window.__timelines["v08-caption-sync"] = tl;
-      })();
-    </script>
-  </div>
-</template>
+      })(); </script> </div> </template> 

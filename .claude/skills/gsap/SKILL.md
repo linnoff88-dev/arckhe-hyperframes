@@ -192,7 +192,7 @@ Pause or kill off-screen animations.
 
 ## References (loaded on demand)
 
-- **[references/effects.md](references/effects.md)** — Drop-in effects: typewriter text, audio visualizer. Read when needing ready-made effect patterns for HyperFrames.
+- **[https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)** — Drop-in effects: typewriter text, audio visualizer. Read when needing ready-made effect patterns for HyperFrames.
 
 ## Best Practices
 

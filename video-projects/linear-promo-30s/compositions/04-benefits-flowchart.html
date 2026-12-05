@@ -1,156 +1,35 @@
-<template id="04-benefits-flowchart-template">
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@500;700&display=block" rel="stylesheet" />
-
-  <div
-    data-composition-id="04-benefits-flowchart"
-    data-start="0"
-    data-duration="4.8"
-    data-width="1920"
-    data-height="1080"
-  >
-    <div class="stage-04" style="--edge: #A155FF; --node-glow: rgba(161,85,255,0.7); --energy: #A155FF;">
-      <div class="grid-floor"></div>
-
-      <div class="benefit-stack">
-        <div class="benefit b-fast">Fast</div>
-        <div class="benefit b-focused">Focused</div>
-        <div class="benefit b-ai">AI-native</div>
-      </div>
-
-      <svg class="flow" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
-        <g class="edges" stroke="var(--edge)" stroke-width="2" fill="none" stroke-linecap="round">
-          <line class="edge e1" x1="480" y1="540" x2="720" y2="380" />
-          <line class="edge e2" x1="480" y1="540" x2="720" y2="540" />
-          <line class="edge e3" x1="480" y1="540" x2="720" y2="700" />
-          <line class="edge e4" x1="800" y1="380" x2="1040" y2="300" />
-          <line class="edge e5" x1="800" y1="540" x2="1040" y2="540" />
-          <line class="edge e6" x1="800" y1="700" x2="1040" y2="780" />
-          <line class="edge e7" x1="1120" y1="300" x2="1360" y2="420" />
-          <line class="edge e8" x1="1120" y1="540" x2="1360" y2="540" />
-          <line class="edge e9" x1="1120" y1="780" x2="1360" y2="660" />
-        </g>
-
-        <g class="nodes">
-          <circle class="node n1" cx="440" cy="540" r="32" fill="#0a0a0a" stroke="var(--edge)" stroke-width="2" />
-          <circle class="node n2" cx="760" cy="380" r="32" fill="#0a0a0a" stroke="var(--edge)" stroke-width="2" />
-          <circle class="node n3" cx="760" cy="540" r="32" fill="#0a0a0a" stroke="var(--edge)" stroke-width="2" />
-          <circle class="node n4" cx="760" cy="700" r="32" fill="#0a0a0a" stroke="var(--edge)" stroke-width="2" />
-          <circle class="node n5" cx="1080" cy="300" r="32" fill="#0a0a0a" stroke="var(--edge)" stroke-width="2" />
-          <circle class="node n6" cx="1080" cy="540" r="32" fill="#0a0a0a" stroke="var(--edge)" stroke-width="2" />
-          <circle class="node n7" cx="1080" cy="780" r="32" fill="#0a0a0a" stroke="var(--edge)" stroke-width="2" />
-          <circle class="node n8" cx="1400" cy="420" r="32" fill="#0a0a0a" stroke="var(--edge)" stroke-width="2" />
-          <circle class="node n9" cx="1400" cy="540" r="32" fill="#0a0a0a" stroke="var(--edge)" stroke-width="2" />
-          <circle class="node n10" cx="1400" cy="660" r="32" fill="#0a0a0a" stroke="var(--edge)" stroke-width="2" />
-        </g>
-      </svg>
-
-      <div class="comet"></div>
-      <div class="vignette"></div>
-      <div class="grain"></div>
-    </div>
-
-    <style>
-      [data-composition-id="04-benefits-flowchart"] {
-        position: absolute; inset: 0; overflow: hidden; background: #000;
-      }
-      [data-composition-id="04-benefits-flowchart"] .stage-04 { position: absolute; inset: 0; }
-      [data-composition-id="04-benefits-flowchart"] .grid-floor {
-        position: absolute; inset: 0;
-        transform: perspective(900px) rotateX(60deg) translateY(25%);
-        background:
-          repeating-linear-gradient(0deg,  rgba(255,255,255,0.04) 0 1px, transparent 1px 80px),
-          repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 80px);
-        background-color: #000;
-      }
-      [data-composition-id="04-benefits-flowchart"] .benefit-stack {
-        position: absolute;
-        top: 80px; right: 120px;
-        text-align: right;
-        font-family: "Azeret Mono", monospace;
-        font-weight: 700;
-      }
-      [data-composition-id="04-benefits-flowchart"] .benefit {
-        font-size: 96px;
-        letter-spacing: -0.02em;
-        line-height: 1.1;
-        background: linear-gradient(180deg, #ffffff 0%, #bbbbbb 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        color: transparent;
-        text-shadow: 0 0 40px var(--node-glow);
-        opacity: 0;
-        transform: translateX(60px);
-        will-change: opacity, transform;
-      }
-      [data-composition-id="04-benefits-flowchart"] .flow {
-        position: absolute; inset: 0;
-        width: 100%; height: 100%;
-        opacity: 0;
-      }
-      [data-composition-id="04-benefits-flowchart"] .edge {
-        stroke-dasharray: 240;
-        stroke-dashoffset: 240;
-        filter: drop-shadow(0 0 6px var(--energy));
-      }
-      [data-composition-id="04-benefits-flowchart"] .node {
-        filter: drop-shadow(0 0 12px var(--node-glow));
-      }
-      [data-composition-id="04-benefits-flowchart"] .comet {
-        position: absolute;
-        top: 42%; left: 0;
-        width: 70%; height: 14px;
-        background: linear-gradient(90deg, transparent 0%, rgba(161,85,255,0.95) 40%, #ffffff 55%, transparent 100%);
-        filter: blur(10px);
-        transform: translate(-150%, 0);
-        opacity: 0;
-      }
-      [data-composition-id="04-benefits-flowchart"] .vignette {
-        position: absolute; inset: 0; pointer-events: none;
-        background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.95) 95%);
-        opacity: 0.7;
-      }
-      [data-composition-id="04-benefits-flowchart"] .grain {
-        position: absolute; inset: 0; pointer-events: none;
-        opacity: 0.08;
-        background-image:
-          radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-          radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);
-        background-size: 3px 3px, 5px 5px;
-      }
-    
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-
-    <script>
-      (() => {
+<script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script><template id="04-benefits-flowchart-template"> <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script> <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@500;700&display=block" rel="stylesheet"> <div data-composition-id="04-benefits-flowchart" data-start="0" data-duration="4.8" data-width="1920" data-height="1080"> <div class="stage-04" style="--edge:#A155FF;--node-glow:rgba(161,85,255,0.7);--energy:#A155FF"> <div class="grid-floor"></div> <div class="benefit-stack"> <div class="benefit b-fast">Fast</div> <div class="benefit b-focused">Focused</div> <div class="benefit b-ai">AI-native</div> </div> <svg class="flow" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"> <g class="edges" stroke="var(--edge)" stroke-width="2" fill="none" stroke-linecap="round"> <line class="edge e1" x1="480" y1="540" x2="720" y2="380"/> <line class="edge e2" x1="480" y1="540" x2="720" y2="540"/> <line class="edge e3" x1="480" y1="540" x2="720" y2="700"/> <line class="edge e4" x1="800" y1="380" x2="1040" y2="300"/> <line class="edge e5" x1="800" y1="540" x2="1040" y2="540"/> <line class="edge e6" x1="800" y1="700" x2="1040" y2="780"/> <line class="edge e7" x1="1120" y1="300" x2="1360" y2="420"/> <line class="edge e8" x1="1120" y1="540" x2="1360" y2="540"/> <line class="edge e9" x1="1120" y1="780" x2="1360" y2="660"/> </g> <g class="nodes"> <circle class="node n1" cx="440" cy="540" r="32" fill="#0a0a0a" stroke="var(--edge)" stroke-width="2"/> <circle class="node n2" cx="760" cy="380" r="32" fill="#0a0a0a" stroke="var(--edge)" stroke-width="2"/> <circle class="node n3" cx="760" cy="540" r="32" fill="#0a0a0a" stroke="var(--edge)" stroke-width="2"/> <circle class="node n4" cx="760" cy="700" r="32" fill="#0a0a0a" stroke="var(--edge)" stroke-width="2"/> <circle class="node n5" cx="1080" cy="300" r="32" fill="#0a0a0a" stroke="var(--edge)" stroke-width="2"/> <circle class="node n6" cx="1080" cy="540" r="32" fill="#0a0a0a" stroke="var(--edge)" stroke-width="2"/> <circle class="node n7" cx="1080" cy="780" r="32" fill="#0a0a0a" stroke="var(--edge)" stroke-width="2"/> <circle class="node n8" cx="1400" cy="420" r="32" fill="#0a0a0a" stroke="var(--edge)" stroke-width="2"/> <circle class="node n9" cx="1400" cy="540" r="32" fill="#0a0a0a" stroke="var(--edge)" stroke-width="2"/> <circle class="node n10" cx="1400" cy="660" r="32" fill="#0a0a0a" stroke="var(--edge)" stroke-width="2"/> </g> </svg> <div class="comet"></div> <div class="vignette"></div> <div class="grain"></div> </div> <style>[data-composition-id="04-benefits-flowchart"]{position:absolute;inset:0;overflow:hidden;background:#000}[data-composition-id="04-benefits-flowchart"] .stage-04{position:absolute;inset:0}[data-composition-id="04-benefits-flowchart"] .grid-floor{position:absolute;inset:0;transform:perspective(900px) rotateX(60deg) translateY(25%);background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 80px),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 80px);background-color:#000}[data-composition-id="04-benefits-flowchart"] .benefit-stack{position:absolute;top:80px;right:120px;text-align:right;font-family:"Azeret Mono",monospace;font-weight:700}[data-composition-id="04-benefits-flowchart"] .benefit{font-size:96px;letter-spacing:-.02em;line-height:1.1;background:linear-gradient(180deg,#fff 0,#bbb 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;text-shadow:0 0 40px var(--node-glow);opacity:0;transform:translateX(60px);will-change:opacity,transform}[data-composition-id="04-benefits-flowchart"] .flow{position:absolute;inset:0;width:100%;height:100%;opacity:0}[data-composition-id="04-benefits-flowchart"] .edge{stroke-dasharray:240;stroke-dashoffset:240;filter:drop-shadow(0 0 6px var(--energy))}[data-composition-id="04-benefits-flowchart"] .node{filter:drop-shadow(0 0 12px var(--node-glow))}[data-composition-id="04-benefits-flowchart"] .comet{position:absolute;top:42%;left:0;width:70%;height:14px;background:linear-gradient(90deg,transparent 0,rgba(161,85,255,.95) 40%,#fff 55%,transparent 100%);filter:blur(10px);transform:translate(-150%,0);opacity:0}[data-composition-id="04-benefits-flowchart"] .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.95) 95%);opacity:.7}[data-composition-id="04-benefits-flowchart"] .grain{position:absolute;inset:0;pointer-events:none;opacity:.08;background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px),radial-gradient(rgba(255,255,255,.02) 1px,transparent 1px);background-size:3px 3px,5px 5px}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <script> (() => {
         const SLOT = 4.8;
         const tl = gsap.timeline({ paused: true });
         const sel = (q) => `[data-composition-id="04-benefits-flowchart"] ${q}`;
@@ -187,7 +66,4 @@
         tl.to({}, { duration: SLOT }, 0);
         window.__timelines = window.__timelines || {};
         window.__timelines['04-benefits-flowchart'] = tl;
-      })();
-    </script>
-  </div>
-</template>
+      })(); </script> </div> </template> 

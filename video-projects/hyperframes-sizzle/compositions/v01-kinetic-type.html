@@ -1,140 +1,35 @@
-<template id="v01-kinetic-type-template">
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
-  <div
-    data-composition-id="v01-kinetic-type"
-    data-start="0"
-    data-duration="7"
-    data-width="1920"
-    data-height="1080"
-  >
-    <div class="v01-root">
-      <div class="v01-grid"></div>
-
-      <div class="v01-stanza" id="v01-s1">
-        <span class="v01-w">WRITE</span>
-        <span class="v01-w v01-accent">HTML.</span>
-      </div>
-
-      <div class="v01-stanza" id="v01-s2">
-        <span class="v01-w">RENDER</span>
-        <span class="v01-w v01-hot">VIDEO.</span>
-      </div>
-
-      <div class="v01-stanza" id="v01-s3">
-        <span class="v01-w shimmer-sweep-target"><span class="v01-accent">BUILT</span></span>
-        <span class="v01-w">FOR</span>
-        <span class="v01-w v01-hot">AGENTS.</span>
-      </div>
-    </div>
-
-    <style>
-      [data-composition-id="v01-kinetic-type"] {
-        position: absolute;
-        inset: 0;
-        overflow: hidden;
-      }
-      [data-composition-id="v01-kinetic-type"] .v01-root {
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(ellipse 70% 60% at 50% 50%, #0d1a2b 0%, #07121c 65%, #030812 100%);
-      }
-      [data-composition-id="v01-kinetic-type"] .v01-grid {
-        position: absolute;
-        inset: 0;
-        background-image:
-          linear-gradient(rgba(55,189,248,0.04) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(55,189,248,0.04) 1px, transparent 1px);
-        background-size: 120px 120px;
-      }
-      [data-composition-id="v01-kinetic-type"] .v01-stanza {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        display: flex;
-        gap: 28px;
-        align-items: baseline;
-        font-family: "Montserrat", sans-serif;
-        font-weight: 900;
-        letter-spacing: -0.025em;
-        line-height: 1;
-        font-size: 240px;
-        color: #f5f7fa;
-        opacity: 0;
-        white-space: nowrap;
-      }
-      [data-composition-id="v01-kinetic-type"] .v01-w {
-        display: inline-block;
-        opacity: 0;
-        transform: translateY(40px);
-      }
-      [data-composition-id="v01-kinetic-type"] #v01-s2 {
-        font-size: 200px;
-      }
-      [data-composition-id="v01-kinetic-type"] #v01-s3 {
-        font-size: 170px;
-      }
-      [data-composition-id="v01-kinetic-type"] .v01-accent {
-        color: #37bdf8;
-        text-shadow: 0 0 40px rgba(55,189,248,0.5);
-      }
-      [data-composition-id="v01-kinetic-type"] .v01-hot {
-        color: #f09025;
-        text-shadow: 0 0 40px rgba(240,144,37,0.55);
-      }
-      /* shimmer-sweep component styles (inlined) */
-      [data-composition-id="v01-kinetic-type"] .shimmer-sweep-target {
-        position: relative;
-      }
-      [data-composition-id="v01-kinetic-type"] .shimmer-sweep-target .shimmer-mask {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        background: linear-gradient(
-          120deg,
-          transparent 0%,
-          transparent calc(var(--shimmer-pos, -20%) - 10%),
-          rgba(255,255,255,0.75) var(--shimmer-pos, -20%),
-          transparent calc(var(--shimmer-pos, -20%) + 10%),
-          transparent 100%
-        );
-        mix-blend-mode: overlay;
-      }
-    
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-
-    <script>
-      (function () {
+<script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script><template id="v01-kinetic-type-template"> <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script> <div data-composition-id="v01-kinetic-type" data-start="0" data-duration="7" data-width="1920" data-height="1080"> <div class="v01-root"> <div class="v01-grid"></div> <div class="v01-stanza" id="v01-s1"> <span class="v01-w">WRITE</span> <span class="v01-w v01-accent">HTML.</span> </div> <div class="v01-stanza" id="v01-s2"> <span class="v01-w">RENDER</span> <span class="v01-w v01-hot">VIDEO.</span> </div> <div class="v01-stanza" id="v01-s3"> <span class="v01-w shimmer-sweep-target"><span class="v01-accent">BUILT</span></span> <span class="v01-w">FOR</span> <span class="v01-w v01-hot">AGENTS.</span> </div> </div> <style>[data-composition-id=v01-kinetic-type]{position:absolute;inset:0;overflow:hidden}[data-composition-id=v01-kinetic-type] .v01-root{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 50%,#0d1a2b 0,#07121c 65%,#030812 100%)}[data-composition-id=v01-kinetic-type] .v01-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(55,189,248,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(55,189,248,.04) 1px,transparent 1px);background-size:120px 120px}[data-composition-id=v01-kinetic-type] .v01-stanza{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;gap:28px;align-items:baseline;font-family:Montserrat,sans-serif;font-weight:900;letter-spacing:-.025em;line-height:1;font-size:240px;color:#f5f7fa;opacity:0;white-space:nowrap}[data-composition-id=v01-kinetic-type] .v01-w{display:inline-block;opacity:0;transform:translateY(40px)}[data-composition-id=v01-kinetic-type] #v01-s2{font-size:200px}[data-composition-id=v01-kinetic-type] #v01-s3{font-size:170px}[data-composition-id=v01-kinetic-type] .v01-accent{color:#37bdf8;text-shadow:0 0 40px rgba(55,189,248,.5)}[data-composition-id=v01-kinetic-type] .v01-hot{color:#f09025;text-shadow:0 0 40px rgba(240,144,37,.55)}[data-composition-id=v01-kinetic-type] .shimmer-sweep-target{position:relative}[data-composition-id=v01-kinetic-type] .shimmer-sweep-target .shimmer-mask{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;background:linear-gradient(120deg,transparent 0,transparent calc(var(--shimmer-pos,-20%) - 10%),rgba(255,255,255,.75) var(--shimmer-pos,-20%),transparent calc(var(--shimmer-pos,-20%) + 10%),transparent 100%);mix-blend-mode:overlay}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <script> (function () {
         window.__timelines = window.__timelines || {};
 
         // Inject shimmer-mask into shimmer-sweep-targets
@@ -169,7 +64,4 @@
         tl.to("#v01-s3", { scale: 0.96, opacity: 0.92, duration: 0.4, ease: "power2.out" }, 6.5);
 
         window.__timelines["v01-kinetic-type"] = tl;
-      })();
-    </script>
-  </div>
-</template>
+      })(); </script> </div> </template> 

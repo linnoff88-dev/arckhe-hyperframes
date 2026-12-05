@@ -1,303 +1,35 @@
-<!doctype html>
-<html lang="en">
-  <head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1920, height=1080" />
-    <title>Golden Ratio of AI Automation — AIS Lesson</title>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Roboto+Mono:wght@400;500;700&display=block"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="assets/brand-tokens.css" />
-    <style>
-      * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body {
-        width: 1920px; height: 1080px; overflow: hidden;
-        background: #000;
-        font-family: "Montserrat", sans-serif;
-        color: #fff;
-      }
-      [data-composition-id="golden-ratio-demo"] {
-        position: relative;
-        width: 1920px; height: 1080px;
-        overflow: hidden;
-        background: #000;
-      }
-      /* Face-cam fills the frame */
-      [data-composition-id="golden-ratio-demo"] #face-video {
-        position: absolute; inset: 0;
-        width: 1920px; height: 1080px;
-        object-fit: cover;
-        z-index: 0;
-      }
-      /* Subtle blue-tint wash on top of footage so cyan MG reads clean */
-      [data-composition-id="golden-ratio-demo"] .face-wash {
-        position: absolute; inset: 0;
-        background: linear-gradient(180deg, rgba(7,18,28,0.10) 0%, rgba(7,18,28,0.30) 100%);
-        pointer-events: none;
-        z-index: 1;
-        mix-blend-mode: multiply;
-      }
-      /* Left-zone dark mask — turns x 0..760 into a clean dark canvas for MG.
-         Nate's torso starts around x=600 and his face centers near x=950, so this
-         only covers his left shoulder edge softly. Fixes chrome-gradient text
-         being invisible against the grey wall. Sits ABOVE face-wash/video, BELOW scene-layers. */
-      [data-composition-id="golden-ratio-demo"] .left-mask {
-        position: absolute;
-        top: 0; left: 0;
-        width: 760px;
-        height: 1080px;
-        background: linear-gradient(90deg,
-          rgba(7, 18, 28, 0.92) 0%,
-          rgba(7, 18, 28, 0.88) 40%,
-          rgba(7, 18, 28, 0.62) 75%,
-          rgba(7, 18, 28, 0.0) 100%);
-        pointer-events: none;
-        z-index: 3;
-      }
-      /* Vignette — MOTION_PHILOSOPHY Law 10 */
-      [data-composition-id="golden-ratio-demo"] .vignette {
-        position: absolute; inset: 0;
-        background: radial-gradient(ellipse 70% 60% at center, transparent 40%, rgba(0,0,0,0.55) 100%);
-        pointer-events: none;
-        z-index: 4;
-      }
-      /* Scene layers — sit ABOVE the dark mask so MG reads clean */
-      [data-composition-id="golden-ratio-demo"] .scene-layer {
-        position: absolute; inset: 0;
-        width: 1920px; height: 1080px;
-        z-index: 5;
-      }
-      /* Whip-streak global layer (track 7) */
-      [data-composition-id="golden-ratio-demo"] .whip {
-        position: absolute; top: 50%; left: 0;
-        width: 55%; height: 14px;
-        background: linear-gradient(90deg, transparent 0%, rgba(55,189,248,0.0) 20%, rgba(55,189,248,0.9) 50%, rgba(55,189,248,0.0) 80%, transparent 100%);
-        filter: blur(14px);
-        transform: translate(-100%, -50%);
-        z-index: 50;
-        opacity: 0;
-        pointer-events: none;
-      }
-      [data-composition-id="golden-ratio-demo"] .whip::after {
-        content: "";
-        position: absolute; inset: 0;
-        background: linear-gradient(90deg, transparent 40%, rgba(255,255,255,0.85) 50%, transparent 60%);
-        filter: blur(4px);
-      }
-    </style>
-  </head>
-  <body>
-    <div
-      id="root"
-      data-composition-id="golden-ratio-demo"
-      data-duration="37.67"
-      data-width="1920"
-      data-height="1080"
-    >
-      <!-- Layer 0: face-cam (muted; audio is sibling) -->
-      <video
-        id="face-video"
-        data-start="0"
-        data-duration="37.67"
-        data-track-index="0"
-        src="assets/golden-ratio-demo.mp4"
-        muted
-        playsinline
-      ></video>
-
-      <!-- Audio sibling -->
-      <audio
-        id="face-audio"
-        data-start="0"
-        data-duration="37.67"
-        data-track-index="4"
-        data-volume="1"
-        src="assets/golden-ratio-demo.mp4"
-      ></audio>
-
-      <!-- Layer 1: face wash (pins cyan-blue tint so MG pops) -->
-      <div class="face-wash clip" data-start="0" data-duration="37.67" data-track-index="5"></div>
-
-      <!-- Layer 1b: left-zone dark mask — creates a clean dark canvas for MG text -->
-      <div class="left-mask clip" data-start="0" data-duration="37.67" data-track-index="13"></div>
-
-      <!-- Layer 2: vignette -->
-      <div class="vignette clip" data-start="0" data-duration="37.67" data-track-index="6"></div>
-
-      <!-- Ambient golden-spiral through-line (always on) -->
-      <div
-        id="ambient"
-        class="scene-layer"
-        data-composition-id="ambient-spiral"
-        data-composition-src="compositions/ambient-spiral.html"
-        data-start="0"
-        data-duration="37.67"
-        data-track-index="1"
-        data-width="1920"
-        data-height="1080"
-      ></div>
-
-      <!-- Section 01: Cold open / Golden Ratio title (0 - 8.20) -->
-      <div
-        id="sec-01"
-        class="scene-layer"
-        data-composition-id="s01-intro"
-        data-composition-src="compositions/01-intro-title.html"
-        data-start="0"
-        data-duration="8.20"
-        data-track-index="2"
-        data-width="1920"
-        data-height="1080"
-      ></div>
-
-      <!-- Section 02: 60% deterministic (8.20 - 15.26) -->
-      <div
-        id="sec-02"
-        class="scene-layer"
-        data-composition-id="s02-sixty"
-        data-composition-src="compositions/02-sixty-deterministic.html"
-        data-start="sec-01"
-        data-duration="7.06"
-        data-track-index="2"
-        data-width="1920"
-        data-height="1080"
-      ></div>
-
-      <!-- Section 03: 30% AI-assisted (15.26 - 18.78) -->
-      <div
-        id="sec-03"
-        class="scene-layer"
-        data-composition-id="s03-thirty"
-        data-composition-src="compositions/03-thirty-ai-assisted.html"
-        data-start="sec-02"
-        data-duration="3.52"
-        data-track-index="2"
-        data-width="1920"
-        data-height="1080"
-      ></div>
-
-      <!-- Section 04: 10% human-in-loop (18.78 - 23.34) -->
-      <div
-        id="sec-04"
-        class="scene-layer"
-        data-composition-id="s04-ten"
-        data-composition-src="compositions/04-ten-human.html"
-        data-start="sec-03"
-        data-duration="4.56"
-        data-track-index="2"
-        data-width="1920"
-        data-height="1080"
-      ></div>
-
-      <!-- Section 05: Magic/Trash/Middle (23.34 - 34.94) -->
-      <div
-        id="sec-05"
-        class="scene-layer"
-        data-composition-id="s05-magic-trash-middle"
-        data-composition-src="compositions/05-magic-trash-middle.html"
-        data-start="sec-04"
-        data-duration="11.60"
-        data-track-index="2"
-        data-width="1920"
-        data-height="1080"
-      ></div>
-
-      <!-- Section 06: Outro recap (34.94 - 37.67) -->
-      <div
-        id="sec-06"
-        class="scene-layer"
-        data-composition-id="s06-outro"
-        data-composition-src="compositions/06-outro-recap.html"
-        data-start="sec-05"
-        data-duration="2.73"
-        data-track-index="2"
-        data-width="1920"
-        data-height="1080"
-      ></div>
-
-      <!-- Whip-streak transitions (root-level, fired at section boundaries) -->
-      <div class="whip clip" id="whip1" data-start="8.00" data-duration="0.5" data-track-index="7"></div>
-      <div class="whip clip" id="whip2" data-start="15.06" data-duration="0.5" data-track-index="8"></div>
-      <div class="whip clip" id="whip3" data-start="18.58" data-duration="0.5" data-track-index="9"></div>
-      <div class="whip clip" id="whip4" data-start="23.14" data-duration="0.5" data-track-index="10"></div>
-      <div class="whip clip" id="whip5" data-start="34.74" data-duration="0.5" data-track-index="11"></div>
-
-      <!-- Grain overlay (installed component) -->
-      <div
-        id="grain-overlay"
-        class="clip"
-        data-start="0"
-        data-duration="37.67"
-        data-track-index="12"
-        style="
-          position: absolute;
-          top: 0; left: 0;
-          width: 100%; height: 100%;
-          pointer-events: none;
-          z-index: 100;
-        "
-      >
-        <div class="grain-texture"></div>
-      </div>
-    </div>
-
-    <style>
-      @keyframes hf-grain-noise {
-        0%, 100% { transform: translate(0, 0); }
-        10% { transform: translate(-5%, -5%); }
-        20% { transform: translate(-10%, 5%); }
-        30% { transform: translate(5%, -10%); }
-        40% { transform: translate(-5%, 15%); }
-        50% { transform: translate(-10%, 5%); }
-        60% { transform: translate(15%, 0); }
-        70% { transform: translate(0, 10%); }
-        80% { transform: translate(-15%, 0); }
-        90% { transform: translate(10%, 5%); }
-      }
-      #grain-overlay .grain-texture {
-        position: absolute;
-        top: -50%; left: -50%;
-        width: 200%; height: 200%;
-        background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-        opacity: 0.08;
-        animation: hf-grain-noise 0.5s steps(1) infinite;
-        mix-blend-mode: overlay;
-      }
-    
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-
-    <script>
-      window.__timelines = window.__timelines || {};
+<!doctype html> <html lang="en"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=1920,height=1080"> <title>Golden Ratio of AI Automation — AIS Lesson</title> <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script> <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Roboto+Mono:wght@400;500;700&display=block" rel="stylesheet"> <link rel="stylesheet" href="assets/brand-tokens.css"> <style>*{margin:0;padding:0;box-sizing:border-box}body,html{width:1920px;height:1080px;overflow:hidden;background:#000;font-family:Montserrat,sans-serif;color:#fff}[data-composition-id=golden-ratio-demo]{position:relative;width:1920px;height:1080px;overflow:hidden;background:#000}[data-composition-id=golden-ratio-demo] #face-video{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover;z-index:0}[data-composition-id=golden-ratio-demo] .face-wash{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,18,28,.1) 0,rgba(7,18,28,.3) 100%);pointer-events:none;z-index:1;mix-blend-mode:multiply}[data-composition-id=golden-ratio-demo] .left-mask{position:absolute;top:0;left:0;width:760px;height:1080px;background:linear-gradient(90deg,rgba(7,18,28,.92) 0,rgba(7,18,28,.88) 40%,rgba(7,18,28,.62) 75%,rgba(7,18,28,0) 100%);pointer-events:none;z-index:3}[data-composition-id=golden-ratio-demo] .vignette{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at center,transparent 40%,rgba(0,0,0,.55) 100%);pointer-events:none;z-index:4}[data-composition-id=golden-ratio-demo] .scene-layer{position:absolute;inset:0;width:1920px;height:1080px;z-index:5}[data-composition-id=golden-ratio-demo] .whip{position:absolute;top:50%;left:0;width:55%;height:14px;background:linear-gradient(90deg,transparent 0,rgba(55,189,248,0) 20%,rgba(55,189,248,.9) 50%,rgba(55,189,248,0) 80%,transparent 100%);filter:blur(14px);transform:translate(-100%,-50%);z-index:50;opacity:0;pointer-events:none}[data-composition-id=golden-ratio-demo] .whip::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%);filter:blur(4px)}</style> </head> <body> <div id="root" data-composition-id="golden-ratio-demo" data-duration="37.67" data-width="1920" data-height="1080"> <video id="face-video" data-start="0" data-duration="37.67" data-track-index="0" src="assets/golden-ratio-demo.mp4" muted playsinline></video> <audio id="face-audio" data-start="0" data-duration="37.67" data-track-index="4" data-volume="1" src="assets/golden-ratio-demo.mp4"></audio> <div class="face-wash clip" data-start="0" data-duration="37.67" data-track-index="5"></div> <div class="left-mask clip" data-start="0" data-duration="37.67" data-track-index="13"></div> <div class="vignette clip" data-start="0" data-duration="37.67" data-track-index="6"></div> <div id="ambient" class="scene-layer" data-composition-id="ambient-spiral" data-composition-src="compositions/ambient-spiral.html" data-start="0" data-duration="37.67" data-track-index="1" data-width="1920" data-height="1080"></div> <div id="sec-01" class="scene-layer" data-composition-id="s01-intro" data-composition-src="compositions/01-intro-title.html" data-start="0" data-duration="8.20" data-track-index="2" data-width="1920" data-height="1080"></div> <div id="sec-02" class="scene-layer" data-composition-id="s02-sixty" data-composition-src="compositions/02-sixty-deterministic.html" data-start="sec-01" data-duration="7.06" data-track-index="2" data-width="1920" data-height="1080"></div> <div id="sec-03" class="scene-layer" data-composition-id="s03-thirty" data-composition-src="compositions/03-thirty-ai-assisted.html" data-start="sec-02" data-duration="3.52" data-track-index="2" data-width="1920" data-height="1080"></div> <div id="sec-04" class="scene-layer" data-composition-id="s04-ten" data-composition-src="compositions/04-ten-human.html" data-start="sec-03" data-duration="4.56" data-track-index="2" data-width="1920" data-height="1080"></div> <div id="sec-05" class="scene-layer" data-composition-id="s05-magic-trash-middle" data-composition-src="compositions/05-magic-trash-middle.html" data-start="sec-04" data-duration="11.60" data-track-index="2" data-width="1920" data-height="1080"></div> <div id="sec-06" class="scene-layer" data-composition-id="s06-outro" data-composition-src="compositions/06-outro-recap.html" data-start="sec-05" data-duration="2.73" data-track-index="2" data-width="1920" data-height="1080"></div> <div class="whip clip" id="whip1" data-start="8.00" data-duration="0.5" data-track-index="7"></div> <div class="whip clip" id="whip2" data-start="15.06" data-duration="0.5" data-track-index="8"></div> <div class="whip clip" id="whip3" data-start="18.58" data-duration="0.5" data-track-index="9"></div> <div class="whip clip" id="whip4" data-start="23.14" data-duration="0.5" data-track-index="10"></div> <div class="whip clip" id="whip5" data-start="34.74" data-duration="0.5" data-track-index="11"></div> <div id="grain-overlay" class="clip" data-start="0" data-duration="37.67" data-track-index="12" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:100"> <div class="grain-texture"></div> </div> </div> <style>@keyframes hf-grain-noise{0%,100%{transform:translate(0,0)}10%{transform:translate(-5%,-5%)}20%{transform:translate(-10%,5%)}30%{transform:translate(5%,-10%)}40%{transform:translate(-5%,15%)}50%{transform:translate(-10%,5%)}60%{transform:translate(15%,0)}70%{transform:translate(0,10%)}80%{transform:translate(-15%,0)}90%{transform:translate(10%,5%)}}#grain-overlay .grain-texture{position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");opacity:.08;animation:hf-grain-noise .5s steps(1) infinite;mix-blend-mode:overlay}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <script> window.__timelines = window.__timelines || {};
       const mainTl = gsap.timeline({ paused: true });
 
       // Whip-streak tweens. Each streak rips across the frame at its section boundary.
@@ -321,7 +53,45 @@
       // Anchor — Law 11 — ensure mainTl.duration() >= data-duration
       mainTl.set({}, {}, 37.67);
 
-      window.__timelines["golden-ratio-demo"] = mainTl;
-    </script>
-  </body>
-</html>
+      window.__timelines["golden-ratio-demo"] = mainTl; </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

@@ -1,112 +1,35 @@
-<!--
-  Ambient golden-spiral layer — sits faintly behind every section.
-  Left-zone golden rectangle with recursive subdivision + quarter-arc spiral.
-  Breathing opacity yoyo (sine.inOut) so it never freezes.
--->
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
-
-<div
-  id="ambient-root"
-  data-composition-id="ambient-spiral"
-  data-start="0"
-  data-duration="37.67"
-  data-width="1920"
-  data-height="1080"
-  style="position: absolute; inset: 0; pointer-events: none;"
->
-  <style>
-    [data-composition-id="ambient-spiral"] .amb-wrap {
-      position: absolute;
-      left: 60px;
-      top: 80px;
-      width: 580px;
-      height: 920px;
-      opacity: 0;
-      filter: drop-shadow(0 0 24px rgba(55, 189, 248, 0.25));
+<script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
     }
-    [data-composition-id="ambient-spiral"] .amb-wrap svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    [data-composition-id="ambient-spiral"] .amb-rect-stroke {
-      stroke: rgba(55, 189, 248, 0.55);
-      stroke-width: 1.2;
-      fill: none;
-    }
-    [data-composition-id="ambient-spiral"] .amb-spiral {
-      stroke: rgba(55, 189, 248, 0.75);
-      stroke-width: 1.6;
-      fill: none;
-      stroke-linecap: round;
-    }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-
-  <div class="amb-wrap">
-    <!-- Golden rectangle (580 x 920, ratio ~1:1.586). Rendered in its own 580x920 viewBox.
-         Subdivisions: classic φ cascade from the larger axis (920). Squares land on the
-         left side so the spiral reads as a recognizable Fibonacci curl. -->
-    <svg viewBox="0 0 580 920" preserveAspectRatio="none">
-      <!-- Outer golden-ish rectangle -->
-      <rect class="amb-rect-stroke" x="1" y="1" width="578" height="918"/>
-
-      <!-- Subdivision lines (from largest square cascade).
-           Square A: 580 x 580 at top  (biggest square, occupies y 0..580).
-           Remaining strip: 580 x 340 below.
-           Square B inside strip: 340 x 340 at left (x 0..340, y 580..920).
-           Remaining: 240 x 340 at right (x 340..580, y 580..920).
-           Square C: 240 x 240 at bottom of that (x 340..580, y 680..920).
-           Remaining: 240 x 100 at top of that (x 340..580, y 580..680).
-           Square D: 100 x 100 at right (x 480..580, y 580..680).
-           Keep going one more for texture. -->
-      <line class="amb-rect-stroke" x1="0" y1="580" x2="580" y2="580"/>
-      <line class="amb-rect-stroke" x1="340" y1="580" x2="340" y2="920"/>
-      <line class="amb-rect-stroke" x1="340" y1="680" x2="580" y2="680"/>
-      <line class="amb-rect-stroke" x1="480" y1="580" x2="480" y2="680"/>
-
-      <!-- Spiral quarter-arcs per square. Arc from one corner to the orthogonal corner. -->
-      <!-- Square A: center at (580, 580) [bottom-right of square], radius 580, from (580, 0) sweeping to (0, 580) -->
-      <path class="amb-spiral" d="M 580 0 A 580 580 0 0 0 0 580"/>
-      <!-- Square B: center (340, 580), radius 340, from (0, 580) sweeping to (340, 920) -->
-      <path class="amb-spiral" d="M 0 580 A 340 340 0 0 0 340 920"/>
-      <!-- Square C: center (340, 680), radius 240, from (340, 920) sweeping to (580, 680) -->
-      <path class="amb-spiral" d="M 340 920 A 240 240 0 0 0 580 680"/>
-      <!-- Square D: center (480, 680), radius 100, from (580, 680) sweeping to (480, 580) -->
-      <path class="amb-spiral" d="M 580 680 A 100 100 0 0 0 480 580"/>
-    </svg>
-  </div>
-
-  <script>
-    (function () {
+  })(); </script> <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script> <div id="ambient-root" data-composition-id="ambient-spiral" data-start="0" data-duration="37.67" data-width="1920" data-height="1080" style="position:absolute;inset:0;pointer-events:none"> <style>[data-composition-id=ambient-spiral] .amb-wrap{position:absolute;left:60px;top:80px;width:580px;height:920px;opacity:0;filter:drop-shadow(0 0 24px rgba(55, 189, 248, .25))}[data-composition-id=ambient-spiral] .amb-wrap svg{width:100%;height:100%;display:block}[data-composition-id=ambient-spiral] .amb-rect-stroke{stroke:rgba(55,189,248,0.55);stroke-width:1.2;fill:none}[data-composition-id=ambient-spiral] .amb-spiral{stroke:rgba(55,189,248,0.75);stroke-width:1.6;fill:none;stroke-linecap:round}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <div class="amb-wrap"> <svg viewBox="0 0 580 920" preserveAspectRatio="none"> <rect class="amb-rect-stroke" x="1" y="1" width="578" height="918"/> <line class="amb-rect-stroke" x1="0" y1="580" x2="580" y2="580"/> <line class="amb-rect-stroke" x1="340" y1="580" x2="340" y2="920"/> <line class="amb-rect-stroke" x1="340" y1="680" x2="580" y2="680"/> <line class="amb-rect-stroke" x1="480" y1="580" x2="480" y2="680"/> <path class="amb-spiral" d="M 580 0 A 580 580 0 0 0 0 580"/> <path class="amb-spiral" d="M 0 580 A 340 340 0 0 0 340 920"/> <path class="amb-spiral" d="M 340 920 A 240 240 0 0 0 580 680"/> <path class="amb-spiral" d="M 580 680 A 100 100 0 0 0 480 580"/> </svg> </div> <script> (function () {
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
 
@@ -139,6 +62,4 @@
       tl.to({}, { duration: 37.67 }, 0);
 
       window.__timelines["ambient-spiral"] = tl;
-    })();
-  </script>
-</div>
+    })(); </script> </div> 

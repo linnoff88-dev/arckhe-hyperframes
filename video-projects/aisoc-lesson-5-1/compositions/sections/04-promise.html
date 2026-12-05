@@ -1,113 +1,35 @@
-<template id="04-promise-template">
-  <div
-    data-composition-id="04-promise"
-    data-start="0"
-    data-width="1920"
-    data-height="1080"
-    data-duration="10.62"
-  >
-    <div class="s4-top">
-      <span class="s4-kicker">BY THE END OF THIS LESSON</span>
-      <span class="s4-arrow">→</span>
-      <span class="s4-kicker-outcome">YOU'LL KNOW…</span>
-    </div>
-
-    <div class="s4-cards">
-      <div class="s4-card" id="s4-c1">
-        <div class="s4-card-num">01</div>
-        <div class="s4-card-title">WHEN</div>
-        <div class="s4-card-sub">an audit is the right move</div>
-        <div class="s4-card-icon">
-          <div class="s4-clock">
-            <div class="s4-clock-hand s4-hand-hour"></div>
-            <div class="s4-clock-hand s4-hand-min"></div>
-            <div class="s4-clock-dot"></div>
-          </div>
-        </div>
-      </div>
-      <div class="s4-card" id="s4-c2">
-        <div class="s4-card-num">02</div>
-        <div class="s4-card-title">HOW</div>
-        <div class="s4-card-sub">to pitch so the client feels <span class="s4-hot">helped</span>, not <span class="s4-cold">sold</span></div>
-        <div class="s4-card-icon">
-          <div class="s4-bubble-row">
-            <div class="s4-bubble s4-bubble-you"></div>
-            <div class="s4-bubble s4-bubble-them"></div>
-          </div>
-        </div>
-      </div>
-      <div class="s4-card" id="s4-c3">
-        <div class="s4-card-num">03</div>
-        <div class="s4-card-title">CHARGE?</div>
-        <div class="s4-card-sub">whether to bill for it at all</div>
-        <div class="s4-card-icon">
-          <div class="s4-coin">$</div>
-        </div>
-      </div>
-    </div>
-
-    <style>
-      [data-composition-id="04-promise"] { position: absolute; inset: 0; font-family: "Montserrat", sans-serif; }
-      [data-composition-id="04-promise"] .s4-top { position: absolute; top: 110px; left: 120px; display: flex; align-items: center; gap: 20px; }
-      [data-composition-id="04-promise"] .s4-kicker { font-family: "Roboto Mono", monospace; font-weight: 500; font-size: 22px; letter-spacing: 0.32em; color: #96a2b6; text-transform: uppercase; }
-      [data-composition-id="04-promise"] .s4-arrow { font-family: "Roboto Mono", monospace; font-size: 34px; color: #37bdf8; text-shadow: 0 0 12px rgba(55,189,248,0.7); }
-      [data-composition-id="04-promise"] .s4-kicker-outcome { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 32px; color: #ffffff; letter-spacing: 0.04em; }
-      [data-composition-id="04-promise"] .s4-cards { position: absolute; top: 230px; left: 120px; width: 1280px; display: flex; gap: 26px; }
-      [data-composition-id="04-promise"] .s4-card { flex: 1 1 0; display: flex; flex-direction: column; gap: 14px; padding: 28px 26px 28px; background: linear-gradient(180deg, rgba(13,32,49,0.95) 0%, rgba(13,32,49,0.78) 100%); border: 1.5px solid rgba(55,189,248,0.32); border-radius: 22px; box-shadow: 0 22px 44px rgba(0,0,0,0.5), inset 0 0 40px rgba(55,189,248,0.04); min-height: 540px; position: relative; }
-      [data-composition-id="04-promise"] .s4-card-num { font-family: "Roboto Mono", monospace; font-weight: 700; font-size: 28px; letter-spacing: 0.08em; color: #37bdf8; }
-      [data-composition-id="04-promise"] .s4-card-title { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 92px; line-height: 0.95; letter-spacing: -0.02em; color: #ffffff; }
-      [data-composition-id="04-promise"] .s4-card-sub { font-family: "Montserrat", sans-serif; font-weight: 300; font-size: 22px; line-height: 1.35; color: #cfd6e3; }
-      [data-composition-id="04-promise"] .s4-hot { color: #37bdf8; font-weight: 700; }
-      [data-composition-id="04-promise"] .s4-cold { color: #f09025; font-weight: 700; text-decoration: line-through; text-decoration-thickness: 2px; }
-      [data-composition-id="04-promise"] .s4-card-icon { margin-top: auto; display: flex; align-items: center; justify-content: center; height: 160px; }
-      /* Clock icon */
-      [data-composition-id="04-promise"] .s4-clock { position: relative; width: 140px; height: 140px; border: 4px solid #37bdf8; border-radius: 50%; box-shadow: 0 0 28px rgba(55,189,248,0.3); }
-      [data-composition-id="04-promise"] .s4-clock-hand { position: absolute; left: 50%; top: 50%; background: #37bdf8; transform-origin: 0 50%; border-radius: 2px; }
-      [data-composition-id="04-promise"] .s4-hand-hour { width: 44px; height: 5px; transform: rotate(-60deg); }
-      [data-composition-id="04-promise"] .s4-hand-min { width: 56px; height: 3px; transform: rotate(30deg); }
-      [data-composition-id="04-promise"] .s4-clock-dot { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 10px; height: 10px; background: #f09025; border-radius: 50%; }
-      /* Speech bubbles icon */
-      [data-composition-id="04-promise"] .s4-bubble-row { display: flex; align-items: flex-end; gap: 14px; }
-      [data-composition-id="04-promise"] .s4-bubble { width: 70px; height: 52px; border-radius: 16px; }
-      [data-composition-id="04-promise"] .s4-bubble-you { background: #37bdf8; position: relative; }
-      [data-composition-id="04-promise"] .s4-bubble-you::after { content: ""; position: absolute; bottom: -8px; left: 14px; border: 8px solid transparent; border-top-color: #37bdf8; }
-      [data-composition-id="04-promise"] .s4-bubble-them { background: rgba(255,255,255,0.12); border: 1.5px solid #96a2b6; position: relative; }
-      [data-composition-id="04-promise"] .s4-bubble-them::after { content: ""; position: absolute; bottom: -8px; right: 14px; border: 8px solid transparent; border-top-color: rgba(255,255,255,0.12); }
-      /* Dollar coin */
-      [data-composition-id="04-promise"] .s4-coin { width: 120px; height: 120px; border: 4px solid #f09025; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 76px; color: #f09025; box-shadow: 0 0 30px rgba(240,144,37,0.35); text-shadow: 0 0 14px rgba(240,144,37,0.5); }
-    
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
-    <script>
-      (function () {
+<script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script><template id="04-promise-template"> <div data-composition-id="04-promise" data-start="0" data-width="1920" data-height="1080" data-duration="10.62"> <div class="s4-top"> <span class="s4-kicker">BY THE END OF THIS LESSON</span> <span class="s4-arrow">→</span> <span class="s4-kicker-outcome">YOU'LL KNOW…</span> </div> <div class="s4-cards"> <div class="s4-card" id="s4-c1"> <div class="s4-card-num">01</div> <div class="s4-card-title">WHEN</div> <div class="s4-card-sub">an audit is the right move</div> <div class="s4-card-icon"> <div class="s4-clock"> <div class="s4-clock-hand s4-hand-hour"></div> <div class="s4-clock-hand s4-hand-min"></div> <div class="s4-clock-dot"></div> </div> </div> </div> <div class="s4-card" id="s4-c2"> <div class="s4-card-num">02</div> <div class="s4-card-title">HOW</div> <div class="s4-card-sub">to pitch so the client feels <span class="s4-hot">helped</span>, not <span class="s4-cold">sold</span></div> <div class="s4-card-icon"> <div class="s4-bubble-row"> <div class="s4-bubble s4-bubble-you"></div> <div class="s4-bubble s4-bubble-them"></div> </div> </div> </div> <div class="s4-card" id="s4-c3"> <div class="s4-card-num">03</div> <div class="s4-card-title">CHARGE?</div> <div class="s4-card-sub">whether to bill for it at all</div> <div class="s4-card-icon"> <div class="s4-coin">$</div> </div> </div> </div> <style>[data-composition-id="04-promise"]{position:absolute;inset:0;font-family:Montserrat,sans-serif}[data-composition-id="04-promise"] .s4-top{position:absolute;top:110px;left:120px;display:flex;align-items:center;gap:20px}[data-composition-id="04-promise"] .s4-kicker{font-family:"Roboto Mono",monospace;font-weight:500;font-size:22px;letter-spacing:.32em;color:#96a2b6;text-transform:uppercase}[data-composition-id="04-promise"] .s4-arrow{font-family:"Roboto Mono",monospace;font-size:34px;color:#37bdf8;text-shadow:0 0 12px rgba(55,189,248,.7)}[data-composition-id="04-promise"] .s4-kicker-outcome{font-family:Montserrat,sans-serif;font-weight:700;font-size:32px;color:#fff;letter-spacing:.04em}[data-composition-id="04-promise"] .s4-cards{position:absolute;top:230px;left:120px;width:1280px;display:flex;gap:26px}[data-composition-id="04-promise"] .s4-card{flex:1 1 0;display:flex;flex-direction:column;gap:14px;padding:28px 26px 28px;background:linear-gradient(180deg,rgba(13,32,49,.95) 0,rgba(13,32,49,.78) 100%);border:1.5px solid rgba(55,189,248,.32);border-radius:22px;box-shadow:0 22px 44px rgba(0,0,0,.5),inset 0 0 40px rgba(55,189,248,.04);min-height:540px;position:relative}[data-composition-id="04-promise"] .s4-card-num{font-family:"Roboto Mono",monospace;font-weight:700;font-size:28px;letter-spacing:.08em;color:#37bdf8}[data-composition-id="04-promise"] .s4-card-title{font-family:Montserrat,sans-serif;font-weight:900;font-size:92px;line-height:.95;letter-spacing:-.02em;color:#fff}[data-composition-id="04-promise"] .s4-card-sub{font-family:Montserrat,sans-serif;font-weight:300;font-size:22px;line-height:1.35;color:#cfd6e3}[data-composition-id="04-promise"] .s4-hot{color:#37bdf8;font-weight:700}[data-composition-id="04-promise"] .s4-cold{color:#f09025;font-weight:700;text-decoration:line-through;text-decoration-thickness:2px}[data-composition-id="04-promise"] .s4-card-icon{margin-top:auto;display:flex;align-items:center;justify-content:center;height:160px}[data-composition-id="04-promise"] .s4-clock{position:relative;width:140px;height:140px;border:4px solid #37bdf8;border-radius:50%;box-shadow:0 0 28px rgba(55,189,248,.3)}[data-composition-id="04-promise"] .s4-clock-hand{position:absolute;left:50%;top:50%;background:#37bdf8;transform-origin:0 50%;border-radius:2px}[data-composition-id="04-promise"] .s4-hand-hour{width:44px;height:5px;transform:rotate(-60deg)}[data-composition-id="04-promise"] .s4-hand-min{width:56px;height:3px;transform:rotate(30deg)}[data-composition-id="04-promise"] .s4-clock-dot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:10px;height:10px;background:#f09025;border-radius:50%}[data-composition-id="04-promise"] .s4-bubble-row{display:flex;align-items:flex-end;gap:14px}[data-composition-id="04-promise"] .s4-bubble{width:70px;height:52px;border-radius:16px}[data-composition-id="04-promise"] .s4-bubble-you{background:#37bdf8;position:relative}[data-composition-id="04-promise"] .s4-bubble-you::after{content:"";position:absolute;bottom:-8px;left:14px;border:8px solid transparent;border-top-color:#37bdf8}[data-composition-id="04-promise"] .s4-bubble-them{background:rgba(255,255,255,.12);border:1.5px solid #96a2b6;position:relative}[data-composition-id="04-promise"] .s4-bubble-them::after{content:"";position:absolute;bottom:-8px;right:14px;border:8px solid transparent;border-top-color:rgba(255,255,255,.12)}[data-composition-id="04-promise"] .s4-coin{width:120px;height:120px;border:4px solid #f09025;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Montserrat,sans-serif;font-weight:900;font-size:76px;color:#f09025;box-shadow:0 0 30px rgba(240,144,37,.35);text-shadow:0 0 14px rgba(240,144,37,.5)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script> <script> (function () {
         const tl = gsap.timeline({ paused: true });
         const sel = (s) => '[data-composition-id="04-promise"] ' + s;
         // Kicker row at local 0 ("That's what this lesson is for")
@@ -127,7 +49,4 @@
         tl.set({}, {}, 10.62);
         window.__timelines = window.__timelines || {};
         window.__timelines["04-promise"] = tl;
-      })();
-    </script>
-  </div>
-</template>
+      })(); </script> </div> </template> 

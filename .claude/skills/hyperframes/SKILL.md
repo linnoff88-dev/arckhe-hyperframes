@@ -27,10 +27,10 @@ Before writing ANY composition HTML, you MUST have a visual identity defined. Do
 Check in this order:
 
 1. **DESIGN.md exists in the project?** → Read it. Use its exact colors, fonts, motion rules, and "What NOT to Do" constraints.
-2. **visual-style.md exists?** → Read it. Apply its `style_prompt_full` and structured fields. (Note: `visual-style.md` is a project-specific file. `visual-styles.md` is the style library with 8 named presets — different files.)
-3. **User named a style** (e.g., "Swiss Pulse", "dark and techy", "luxury brand")? → Read [visual-styles.md](./visual-styles.md) for the 8 named presets. Generate a minimal DESIGN.md with: `## Style Prompt` (one paragraph), `## Colors` (3-5 hex values with roles), `## Typography` (1-2 font families), `## What NOT to Do` (3-5 anti-patterns).
+2. **visual-style.md exists?** → Read it. Apply its `style_prompt_full` and structured fields. (Note: `visual-style.md` is a project-specific file. `https://linnoff88-dev.github.io/arckhe-hyperframes/` is the style library with 8 named presets — different files.)
+3. **User named a style** (e.g., "Swiss Pulse", "dark and techy", "luxury brand")? → Read [https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/) for the 8 named presets. Generate a minimal DESIGN.md with: `## Style Prompt` (one paragraph), `## Colors` (3-5 hex values with roles), `## Typography` (1-2 font families), `## What NOT to Do` (3-5 anti-patterns).
 4. **None of the above?** → Ask 3 questions before writing any HTML:
-   - What's the mood? (explosive / cARCKHÉtic / fluid / technical / chaotic / warm)
+   - What's the mood? (explosive / cinematic / fluid / technical / chaotic / warm)
    - Light or dark canvas?
    - Any specific brand colors, fonts, or visual references?
      Then generate a minimal DESIGN.md from the answers.
@@ -38,7 +38,7 @@ Check in this order:
 Every composition must trace its palette and typography back to a DESIGN.md, visual-style.md, or explicit user direction. If you're reaching for `#333`, `#3b82f6`, or `Roboto` — you skipped this step.
 </HARD-GATE>
 
-For motion defaults, sizing, entrance patterns, and easing — follow [house-style.md](./house-style.md). The house style handles HOW things move. The DESIGN.md handles WHAT things look like.
+For motion defaults, sizing, entrance patterns, and easing — follow [https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/). The house style handles HOW things move. The DESIGN.md handles WHAT things look like.
 
 ## Layout Before Animation
 
@@ -259,7 +259,7 @@ tl.from("#s2-heading", { x: -40, opacity: 0, duration: 0.6, ease: "expo.out" }, 
 - 60px+ headlines, 20px+ body, 16px+ data labels for rendered video
 - `font-variant-numeric: tabular-nums` on number columns
 
-When no `visual-style.md` or animation direction is provided, follow [house-style.md](./house-style.md) for aesthetic defaults.
+When no `visual-style.md` or animation direction is provided, follow [https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/) for aesthetic defaults.
 
 ## Typography and Assets
 
@@ -327,21 +327,21 @@ Skip on small edits (fixing a color, adjusting one duration). Run on new composi
 
 ## References (loaded on demand)
 
-- **[references/captions.md](references/captions.md)** — Captions, subtitles, lyrics, karaoke synced to audio. Tone-adaptive style detection, per-word styling, text overflow prevention, caption exit guarantees, word grouping. Read when adding any text synced to audio timing.
-- **[references/tts.md](references/tts.md)** — Text-to-speech with Kokoro-82M. Voice selection, speed tuning, TTS+captions workflow. Read when generating narration or voiceover.
-- **[references/audio-reactive.md](references/audio-reactive.md)** — Audio-reactive animation: map frequency bands and amplitude to GSAP properties. Read when visuals should respond to music, voice, or sound.
-- **[references/css-patterns.md](references/css-patterns.md)** — CSS+GSAP marker highlighting: highlight, circle, burst, scribble, sketchout. Deterministic, fully seekable. Read when adding visual emphasis to text.
-- **[references/typography.md](references/typography.md)** — Typography: font pairing, OpenType features, dark-background adjustments, font discovery script. **Always read** — every composition has text.
-- **[references/motion-principles.md](references/motion-principles.md)** — Motion design principles: easing as emotion, timing as weight, choreography as hierarchy, scene pacing, ambient motion, anti-patterns. Read when choreographing GSAP animations.
-- **[visual-styles.md](visual-styles.md)** — 8 named visual styles (Swiss Pulse, Velvet Standard, Deconstructed, Maximalist Type, Data Drift, Soft Signal, Folk Frequency, Shadow Cut) with hex palettes, GSAP easing signatures, and shader pairings. Read when user names a style or when generating DESIGN.md.
-- **[house-style.md](house-style.md)** — Default motion, sizing, and color palettes when no style is specified.
-- **[patterns.md](patterns.md)** — PiP, title cards, slide show patterns.
-- **[data-in-motion.md](data-in-motion.md)** — Data, stats, and infographic patterns.
-- **[references/transcript-guide.md](references/transcript-guide.md)** — Transcription commands, whisper models, external APIs, troubleshooting.
-- **[references/dynamic-techniques.md](references/dynamic-techniques.md)** — Dynamic caption animation techniques (karaoke, clip-path, slam, scatter, elastic, 3D).
+- **[https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)** — Captions, subtitles, lyrics, karaoke synced to audio. Tone-adaptive style detection, per-word styling, text overflow prevention, caption exit guarantees, word grouping. Read when adding any text synced to audio timing.
+- **[https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)** — Text-to-speech with Kokoro-82M. Voice selection, speed tuning, TTS+captions workflow. Read when generating narration or voiceover.
+- **[https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)** — Audio-reactive animation: map frequency bands and amplitude to GSAP properties. Read when visuals should respond to music, voice, or sound.
+- **[https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)** — CSS+GSAP marker highlighting: highlight, circle, burst, scribble, sketchout. Deterministic, fully seekable. Read when adding visual emphasis to text.
+- **[https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)** — Typography: font pairing, OpenType features, dark-background adjustments, font discovery script. **Always read** — every composition has text.
+- **[https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)** — Motion design principles: easing as emotion, timing as weight, choreography as hierarchy, scene pacing, ambient motion, anti-patterns. Read when choreographing GSAP animations.
+- **[https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)** — 8 named visual styles (Swiss Pulse, Velvet Standard, Deconstructed, Maximalist Type, Data Drift, Soft Signal, Folk Frequency, Shadow Cut) with hex palettes, GSAP easing signatures, and shader pairings. Read when user names a style or when generating DESIGN.md.
+- **[https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)** — Default motion, sizing, and color palettes when no style is specified.
+- **[https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)** — PiP, title cards, slide show patterns.
+- **[https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)** — Data, stats, and infographic patterns.
+- **[https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)** — Transcription commands, whisper models, external APIs, troubleshooting.
+- **[https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)** — Dynamic caption animation techniques (karaoke, clip-path, slam, scatter, elastic, 3D).
 
-- **[references/transitions.md](references/transitions.md)** — Scene transitions: crossfades, wipes, reveals, shader transitions. Energy/mood selection, CSS vs WebGL guidance. **Always read for multi-scene compositions** — scenes without transitions feel like jump cuts.
-  - [transitions/catalog.md](references/transitions/catalog.md) — Hard rules, scene template, and routing to per-type implementation code.
+- **[https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)** — Scene transitions: crossfades, wipes, reveals, shader transitions. Energy/mood selection, CSS vs WebGL guidance. **Always read for multi-scene compositions** — scenes without transitions feel like jump cuts.
+  - [transitions/catalog.md](https://linnoff88-dev.github.io/arckhe-hyperframes/) — Hard rules, scene template, and routing to per-type implementation code.
   - Shader transitions are in `@arckhe-hyperframes/shader-transitions` (`packages/shader-transitions/`) — read package source, not skill files.
 
 GSAP patterns and effects are in the `/gsap` skill.

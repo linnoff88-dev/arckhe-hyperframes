@@ -1,195 +1,35 @@
-<template id="07-foundation-template">
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&display=block" rel="stylesheet" />
-
-  <div
-    data-composition-id="07-foundation"
-    data-start="0"
-    data-duration="3"
-    data-width="1920"
-    data-height="1080"
-  >
-    <div class="stage-07">
-      <div class="grid-floor"></div>
-      <div class="light-cone"></div>
-
-      <div class="callback-symbol">
-        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="grad-07-0" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#5E6AD2"/>
-              <stop offset="100%" stop-color="#A9B0F0"/>
-            </linearGradient>
-          </defs>
-          <path d="M 25 18 L 75 18 L 75 34 L 41 34 L 41 82 L 25 82 Z" fill="url(#grad-07-0)" />
-        </svg>
-      </div>
-
-      <div class="cluster">
-        <div class="c-sym cs1">
-          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <defs><linearGradient id="grad-07-1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5E6AD2"/><stop offset="100%" stop-color="#A9B0F0"/></linearGradient></defs>
-            <path d="M 25 18 L 75 18 L 75 34 L 41 34 L 41 82 L 25 82 Z" fill="url(#grad-07-1)" />
-          </svg>
-        </div>
-        <div class="c-sym cs2">
-          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <defs><linearGradient id="grad-07-2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5E6AD2"/><stop offset="100%" stop-color="#A9B0F0"/></linearGradient></defs>
-            <path d="M 25 18 L 75 18 L 75 34 L 41 34 L 41 82 L 25 82 Z" fill="url(#grad-07-2)" />
-          </svg>
-        </div>
-        <div class="c-sym cs3">
-          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <defs><linearGradient id="grad-07-3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5E6AD2"/><stop offset="100%" stop-color="#A9B0F0"/></linearGradient></defs>
-            <path d="M 25 18 L 75 18 L 75 34 L 41 34 L 41 82 L 25 82 Z" fill="url(#grad-07-3)" />
-          </svg>
-        </div>
-      </div>
-
-      <div class="foundation-head">For teams and agents</div>
-
-      <div class="sparkles">
-        <span class="sp sp1">+</span>
-        <span class="sp sp2">+</span>
-        <span class="sp sp3">+</span>
-        <span class="sp sp4">+</span>
-        <span class="sp sp5">+</span>
-        <span class="sp sp6">+</span>
-      </div>
-
-      <div class="vignette"></div>
-      <div class="grain"></div>
-    </div>
-
-    <style>
-      [data-composition-id="07-foundation"] {
-        position: absolute; inset: 0; overflow: hidden; background: #000;
-      }
-      [data-composition-id="07-foundation"] .stage-07 { position: absolute; inset: 0; }
-      [data-composition-id="07-foundation"] .grid-floor {
-        position: absolute; inset: 0;
-        transform: perspective(900px) rotateX(60deg) translateY(25%);
-        background:
-          repeating-linear-gradient(0deg,  rgba(255,255,255,0.04) 0 1px, transparent 1px 80px),
-          repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 80px);
-        background-color: #000;
-      }
-      [data-composition-id="07-foundation"] .light-cone {
-        position: absolute;
-        top: -5%; left: 50%;
-        width: 900px; height: 900px;
-        transform: translateX(-50%);
-        background: conic-gradient(from 180deg at 50% 0%, transparent 0deg, rgba(169,176,240,0.2) 10deg, rgba(94,106,210,0.1) 25deg, transparent 40deg, transparent 320deg, rgba(94,106,210,0.1) 335deg, rgba(169,176,240,0.2) 350deg, transparent 360deg);
-        filter: blur(40px);
-        opacity: 0;
-      }
-      [data-composition-id="07-foundation"] .callback-symbol {
-        position: absolute;
-        top: 40%; left: 50%;
-        width: 260px; height: 260px;
-        transform: translate(-50%, -50%);
-        filter: drop-shadow(0 0 60px rgba(169,176,240,0.7));
-        opacity: 0;
-      }
-      [data-composition-id="07-foundation"] .callback-symbol svg { width: 100%; height: 100%; }
-      [data-composition-id="07-foundation"] .cluster {
-        position: absolute;
-        top: 38%; left: 50%;
-        width: 700px; height: 260px;
-        transform: translate(-50%, -50%);
-        opacity: 0;
-      }
-      [data-composition-id="07-foundation"] .c-sym {
-        position: absolute;
-        width: 160px; height: 160px;
-        filter: drop-shadow(0 0 40px rgba(169,176,240,0.6));
-      }
-      [data-composition-id="07-foundation"] .c-sym svg { width: 100%; height: 100%; }
-      [data-composition-id="07-foundation"] .cs1 { top: 30px; left: 60px; transform: rotate(-6deg); }
-      [data-composition-id="07-foundation"] .cs2 { top: 0; left: 270px; transform: rotate(2deg); }
-      [data-composition-id="07-foundation"] .cs3 { top: 50px; left: 480px; transform: rotate(-3deg); }
-
-      [data-composition-id="07-foundation"] .foundation-head {
-        position: absolute;
-        top: 75%; left: 50%;
-        transform: translate(-50%, -50%);
-        font-family: "Cormorant Garamond", serif;
-        font-style: italic;
-        font-weight: 500;
-        font-size: 96px;
-        letter-spacing: -0.01em;
-        background: linear-gradient(180deg, #ffffff 0%, #cccccc 60%, #888888 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        color: transparent;
-        text-shadow: 0 0 60px rgba(255,255,255,0.3);
-        opacity: 0;
-        white-space: nowrap;
-      }
-      [data-composition-id="07-foundation"] .sparkles {
-        position: absolute; inset: 0;
-        pointer-events: none;
-      }
-      [data-composition-id="07-foundation"] .sp {
-        position: absolute;
-        font: 400 18px/1 monospace;
-        color: rgba(169,176,240,0.7);
-        text-shadow: 0 0 12px rgba(169,176,240,0.8);
-        opacity: 0;
-      }
-      [data-composition-id="07-foundation"] .sp1 { top: 25%; left: 30%; }
-      [data-composition-id="07-foundation"] .sp2 { top: 32%; left: 70%; }
-      [data-composition-id="07-foundation"] .sp3 { top: 55%; left: 25%; }
-      [data-composition-id="07-foundation"] .sp4 { top: 48%; left: 75%; }
-      [data-composition-id="07-foundation"] .sp5 { top: 60%; left: 50%; }
-      [data-composition-id="07-foundation"] .sp6 { top: 38%; left: 52%; }
-
-      [data-composition-id="07-foundation"] .vignette {
-        position: absolute; inset: 0; pointer-events: none;
-        background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.95) 95%);
-        opacity: 0.7;
-      }
-      [data-composition-id="07-foundation"] .grain {
-        position: absolute; inset: 0; pointer-events: none;
-        opacity: 0.08;
-        background-image:
-          radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-          radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);
-        background-size: 3px 3px, 5px 5px;
-      }
-    
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-
-    <script>
-      (() => {
+<script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script><template id="07-foundation-template"> <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script> <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&display=block" rel="stylesheet"> <div data-composition-id="07-foundation" data-start="0" data-duration="3" data-width="1920" data-height="1080"> <div class="stage-07"> <div class="grid-floor"></div> <div class="light-cone"></div> <div class="callback-symbol"> <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"> <defs> <linearGradient id="grad-07-0" x1="0" y1="0" x2="1" y2="1"> <stop offset="0%" stop-color="#5E6AD2"/> <stop offset="100%" stop-color="#A9B0F0"/> </linearGradient> </defs> <path d="M 25 18 L 75 18 L 75 34 L 41 34 L 41 82 L 25 82 Z" fill="url(#grad-07-0)"/> </svg> </div> <div class="cluster"> <div class="c-sym cs1"> <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"> <defs><linearGradient id="grad-07-1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5E6AD2"/><stop offset="100%" stop-color="#A9B0F0"/></linearGradient></defs> <path d="M 25 18 L 75 18 L 75 34 L 41 34 L 41 82 L 25 82 Z" fill="url(#grad-07-1)"/> </svg> </div> <div class="c-sym cs2"> <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"> <defs><linearGradient id="grad-07-2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5E6AD2"/><stop offset="100%" stop-color="#A9B0F0"/></linearGradient></defs> <path d="M 25 18 L 75 18 L 75 34 L 41 34 L 41 82 L 25 82 Z" fill="url(#grad-07-2)"/> </svg> </div> <div class="c-sym cs3"> <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"> <defs><linearGradient id="grad-07-3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5E6AD2"/><stop offset="100%" stop-color="#A9B0F0"/></linearGradient></defs> <path d="M 25 18 L 75 18 L 75 34 L 41 34 L 41 82 L 25 82 Z" fill="url(#grad-07-3)"/> </svg> </div> </div> <div class="foundation-head">For teams and agents</div> <div class="sparkles"> <span class="sp sp1">+</span> <span class="sp sp2">+</span> <span class="sp sp3">+</span> <span class="sp sp4">+</span> <span class="sp sp5">+</span> <span class="sp sp6">+</span> </div> <div class="vignette"></div> <div class="grain"></div> </div> <style>[data-composition-id="07-foundation"]{position:absolute;inset:0;overflow:hidden;background:#000}[data-composition-id="07-foundation"] .stage-07{position:absolute;inset:0}[data-composition-id="07-foundation"] .grid-floor{position:absolute;inset:0;transform:perspective(900px) rotateX(60deg) translateY(25%);background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 80px),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 80px);background-color:#000}[data-composition-id="07-foundation"] .light-cone{position:absolute;top:-5%;left:50%;width:900px;height:900px;transform:translateX(-50%);background:conic-gradient(from 180deg at 50% 0,transparent 0deg,rgba(169,176,240,.2) 10deg,rgba(94,106,210,.1) 25deg,transparent 40deg,transparent 320deg,rgba(94,106,210,.1) 335deg,rgba(169,176,240,.2) 350deg,transparent 360deg);filter:blur(40px);opacity:0}[data-composition-id="07-foundation"] .callback-symbol{position:absolute;top:40%;left:50%;width:260px;height:260px;transform:translate(-50%,-50%);filter:drop-shadow(0 0 60px rgba(169,176,240,.7));opacity:0}[data-composition-id="07-foundation"] .callback-symbol svg{width:100%;height:100%}[data-composition-id="07-foundation"] .cluster{position:absolute;top:38%;left:50%;width:700px;height:260px;transform:translate(-50%,-50%);opacity:0}[data-composition-id="07-foundation"] .c-sym{position:absolute;width:160px;height:160px;filter:drop-shadow(0 0 40px rgba(169,176,240,.6))}[data-composition-id="07-foundation"] .c-sym svg{width:100%;height:100%}[data-composition-id="07-foundation"] .cs1{top:30px;left:60px;transform:rotate(-6deg)}[data-composition-id="07-foundation"] .cs2{top:0;left:270px;transform:rotate(2deg)}[data-composition-id="07-foundation"] .cs3{top:50px;left:480px;transform:rotate(-3deg)}[data-composition-id="07-foundation"] .foundation-head{position:absolute;top:75%;left:50%;transform:translate(-50%,-50%);font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:96px;letter-spacing:-.01em;background:linear-gradient(180deg,#fff 0,#ccc 60%,#888 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;text-shadow:0 0 60px rgba(255,255,255,.3);opacity:0;white-space:nowrap}[data-composition-id="07-foundation"] .sparkles{position:absolute;inset:0;pointer-events:none}[data-composition-id="07-foundation"] .sp{position:absolute;font:400 18px/1 monospace;color:rgba(169,176,240,.7);text-shadow:0 0 12px rgba(169,176,240,.8);opacity:0}[data-composition-id="07-foundation"] .sp1{top:25%;left:30%}[data-composition-id="07-foundation"] .sp2{top:32%;left:70%}[data-composition-id="07-foundation"] .sp3{top:55%;left:25%}[data-composition-id="07-foundation"] .sp4{top:48%;left:75%}[data-composition-id="07-foundation"] .sp5{top:60%;left:50%}[data-composition-id="07-foundation"] .sp6{top:38%;left:52%}[data-composition-id="07-foundation"] .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.95) 95%);opacity:.7}[data-composition-id="07-foundation"] .grain{position:absolute;inset:0;pointer-events:none;opacity:.08;background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px),radial-gradient(rgba(255,255,255,.02) 1px,transparent 1px);background-size:3px 3px,5px 5px}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <script> (() => {
         const SLOT = 3;
         const tl = gsap.timeline({ paused: true });
         const sel = (q) => `[data-composition-id="07-foundation"] ${q}`;
@@ -227,7 +67,4 @@
         tl.to({}, { duration: SLOT }, 0);
         window.__timelines = window.__timelines || {};
         window.__timelines['07-foundation'] = tl;
-      })();
-    </script>
-  </div>
-</template>
+      })(); </script> </div> </template> 

@@ -1,169 +1,35 @@
-<template id="01-problem-type-template">
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet" />
-
-  <div
-    data-composition-id="01-problem-type"
-    data-start="0"
-    data-duration="4"
-    data-width="1920"
-    data-height="1080"
-  >
-    <div class="stage-01">
-      <div class="grid-floor"></div>
-
-      <div class="crosshair" style="top: 20%; left: 20%;">+</div>
-      <div class="crosshair" style="top: 20%; left: 80%;">+</div>
-      <div class="crosshair" style="top: 80%; left: 20%;">+</div>
-      <div class="crosshair" style="top: 80%; left: 80%;">+</div>
-
-      <div class="type-stage">
-        <div class="line-1">
-          <span class="word w1">Product</span>
-          <span class="word w2">management</span>
-        </div>
-        <div class="line-2">
-          <span class="word w3">is</span>
-          <span class="hero w4">broken</span>
-        </div>
-      </div>
-
-      <div class="whip-streak"></div>
-      <div class="vignette"></div>
-      <div class="grain"></div>
-    </div>
-
-    <style>
-      [data-composition-id="01-problem-type"] {
-        position: absolute; inset: 0; overflow: hidden;
-        background: #000;
-      }
-      [data-composition-id="01-problem-type"] .stage-01 {
-        position: absolute; inset: 0;
-      }
-      [data-composition-id="01-problem-type"] .grid-floor {
-        position: absolute; inset: 0;
-        transform: perspective(900px) rotateX(60deg) translateY(25%);
-        transform-origin: 50% 50%;
-        background:
-          repeating-linear-gradient(0deg,  rgba(255,255,255,0.045) 0 1px, transparent 1px 80px),
-          repeating-linear-gradient(90deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 80px);
-        background-color: #000;
-        will-change: background-position, transform;
-      }
-      [data-composition-id="01-problem-type"] .crosshair {
-        position: absolute;
-        transform: translate(-50%, -50%);
-        font: 400 28px/1 monospace;
-        color: rgba(255,255,255,0.25);
-        pointer-events: none;
-      }
-      [data-composition-id="01-problem-type"] .type-stage {
-        position: absolute;
-        top: 50%; left: 50%;
-        transform: translate(-50%, -50%);
-        text-align: center;
-        width: 100%;
-      }
-      [data-composition-id="01-problem-type"] .line-1,
-      [data-composition-id="01-problem-type"] .line-2 {
-        display: flex;
-        justify-content: center;
-        gap: 28px;
-        align-items: baseline;
-        white-space: nowrap;
-      }
-      [data-composition-id="01-problem-type"] .line-1 { margin-bottom: 24px; }
-      [data-composition-id="01-problem-type"] .word {
-        display: inline-block;
-        font-family: "Space Grotesk", sans-serif;
-        font-weight: 500;
-        font-size: 120px;
-        letter-spacing: -0.02em;
-        background: linear-gradient(180deg, #ffffff 0%, #cccccc 60%, #999999 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        color: transparent;
-        text-shadow: 0 0 40px rgba(255,255,255,0.15);
-        opacity: 0;
-        transform: translateX(0px);
-        will-change: opacity, transform;
-      }
-      [data-composition-id="01-problem-type"] .hero {
-        display: inline-block;
-        font-family: "Space Grotesk", sans-serif;
-        font-weight: 700;
-        font-size: 200px;
-        letter-spacing: -0.04em;
-        background: linear-gradient(180deg, #ffffff 0%, #dddddd 60%, #888888 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        color: transparent;
-        text-shadow: 0 0 60px rgba(255,255,255,0.35), 0 0 100px rgba(255,255,255,0.2);
-        opacity: 0;
-        transform: scale(1);
-        will-change: opacity, transform;
-      }
-      [data-composition-id="01-problem-type"] .vignette {
-        position: absolute; inset: 0; pointer-events: none;
-        background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.95) 95%);
-        opacity: 0.7;
-      }
-      [data-composition-id="01-problem-type"] .grain {
-        position: absolute; inset: 0; pointer-events: none;
-        opacity: 0.08;
-        background-image:
-          radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-          radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-          radial-gradient(rgba(255,255,255,0.015) 1px, transparent 1px);
-        background-size: 3px 3px, 5px 5px, 7px 7px;
-        background-position: 0 0, 1px 2px, 2px 1px;
-      }
-      [data-composition-id="01-problem-type"] .whip-streak {
-        position: absolute;
-        top: 50%; left: 0;
-        width: 60%; height: 10px;
-        background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.95) 50%, transparent 100%);
-        filter: blur(8px);
-        transform: translate(-150%, -50%);
-        opacity: 0;
-        pointer-events: none;
-        z-index: 30;
-      }
-    
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-
-    <script>
-      (() => {
+<script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script><template id="01-problem-type-template"> <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script> <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet"> <div data-composition-id="01-problem-type" data-start="0" data-duration="4" data-width="1920" data-height="1080"> <div class="stage-01"> <div class="grid-floor"></div> <div class="crosshair" style="top:20%;left:20%">+</div> <div class="crosshair" style="top:20%;left:80%">+</div> <div class="crosshair" style="top:80%;left:20%">+</div> <div class="crosshair" style="top:80%;left:80%">+</div> <div class="type-stage"> <div class="line-1"> <span class="word w1">Product</span> <span class="word w2">management</span> </div> <div class="line-2"> <span class="word w3">is</span> <span class="hero w4">broken</span> </div> </div> <div class="whip-streak"></div> <div class="vignette"></div> <div class="grain"></div> </div> <style>[data-composition-id="01-problem-type"]{position:absolute;inset:0;overflow:hidden;background:#000}[data-composition-id="01-problem-type"] .stage-01{position:absolute;inset:0}[data-composition-id="01-problem-type"] .grid-floor{position:absolute;inset:0;transform:perspective(900px) rotateX(60deg) translateY(25%);transform-origin:50% 50%;background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 80px),repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 80px);background-color:#000;will-change:background-position,transform}[data-composition-id="01-problem-type"] .crosshair{position:absolute;transform:translate(-50%,-50%);font:400 28px/1 monospace;color:rgba(255,255,255,.25);pointer-events:none}[data-composition-id="01-problem-type"] .type-stage{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;width:100%}[data-composition-id="01-problem-type"] .line-1,[data-composition-id="01-problem-type"] .line-2{display:flex;justify-content:center;gap:28px;align-items:baseline;white-space:nowrap}[data-composition-id="01-problem-type"] .line-1{margin-bottom:24px}[data-composition-id="01-problem-type"] .word{display:inline-block;font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:120px;letter-spacing:-.02em;background:linear-gradient(180deg,#fff 0,#ccc 60%,#999 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;text-shadow:0 0 40px rgba(255,255,255,.15);opacity:0;transform:translateX(0);will-change:opacity,transform}[data-composition-id="01-problem-type"] .hero{display:inline-block;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:200px;letter-spacing:-.04em;background:linear-gradient(180deg,#fff 0,#ddd 60%,#888 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;text-shadow:0 0 60px rgba(255,255,255,.35),0 0 100px rgba(255,255,255,.2);opacity:0;transform:scale(1);will-change:opacity,transform}[data-composition-id="01-problem-type"] .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.95) 95%);opacity:.7}[data-composition-id="01-problem-type"] .grain{position:absolute;inset:0;pointer-events:none;opacity:.08;background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px),radial-gradient(rgba(255,255,255,.02) 1px,transparent 1px),radial-gradient(rgba(255,255,255,.015) 1px,transparent 1px);background-size:3px 3px,5px 5px,7px 7px;background-position:0 0,1px 2px,2px 1px}[data-composition-id="01-problem-type"] .whip-streak{position:absolute;top:50%;left:0;width:60%;height:10px;background:linear-gradient(90deg,transparent 0,rgba(255,255,255,.95) 50%,transparent 100%);filter:blur(8px);transform:translate(-150%,-50%);opacity:0;pointer-events:none;z-index:30}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <script> (() => {
         const SLOT = 4;
         const tl = gsap.timeline({ paused: true });
         const sel = (q) => `[data-composition-id="01-problem-type"] ${q}`;
@@ -207,7 +73,4 @@
         tl.to({}, { duration: SLOT }, 0);
         window.__timelines = window.__timelines || {};
         window.__timelines['01-problem-type'] = tl;
-      })();
-    </script>
-  </div>
-</template>
+      })(); </script> </div> </template> 

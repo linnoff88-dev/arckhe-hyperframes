@@ -1,244 +1,35 @@
-<!--
-  Section 05 — MAGIC ❌ / TRASH ❌ → IN THE MIDDLE ✅ (the payoff)
-  Local 0-11.60 · Master 23.34-34.94
-  Anchors (local):
-    2.98 "magic" (master 26.32) — MAGIC slams upper-left (iridescent)
-    3.82 "all"   (master 27.16) — red ❌ sweeps across MAGIC
-    5.90 "trash" (master 29.24) — TRASH slams lower-left (dim gray)
-    6.60 "anything" (master 29.94) — red ❌ sweeps across TRASH
-    7.98 "Copilot" (master 31.32) — Copilot chip flashes
-    10.70 "somewhere" (master 34.04) — both ❌'d words fade to 25%
-    11.06 pre-beat to match 11.26 visual with audio on 34.60 "middle"
-    11.40 outro whip fires (local) → section ends at 11.60
--->
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
-
-<div
-  id="s05-root"
-  data-composition-id="s05-magic-trash-middle"
-  data-start="0"
-  data-duration="11.60"
-  data-width="1920"
-  data-height="1080"
-  style="position: absolute; inset: 0;"
->
-  <style>
-    [data-composition-id="s05-magic-trash-middle"] .mtm-row {
-      position: absolute;
-      left: 60px;
-      width: 680px;
-      display: flex;
-      align-items: center;
-      gap: 26px;
+<script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
     }
-    [data-composition-id="s05-magic-trash-middle"] .mtm-magic {
-      top: 210px;
-    }
-    [data-composition-id="s05-magic-trash-middle"] .mtm-trash {
-      top: 650px;
-    }
-    [data-composition-id="s05-magic-trash-middle"] .word {
-      font-family: "Montserrat", sans-serif;
-      font-weight: 900;
-      font-size: 168px;
-      line-height: 0.9;
-      letter-spacing: -0.02em;
-      opacity: 0;
-      filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.55));
-      white-space: nowrap;
-    }
-    [data-composition-id="s05-magic-trash-middle"] .word.magic {
-      background: linear-gradient(120deg, #9aceff 0%, #e9a8ff 22%, #ffd166 44%, #9efff0 66%, #e9a8ff 88%, #9aceff 100%);
-      background-size: 200% 100%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      text-shadow: 0 0 40px rgba(180, 130, 255, 0.55);
-    }
-    [data-composition-id="s05-magic-trash-middle"] .word.trash {
-      color: #6e7788;
-      text-shadow: 0 0 24px rgba(60, 70, 90, 0.7);
-      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55)) grayscale(0.3);
-    }
-    /* Left-side badge labels */
-    [data-composition-id="s05-magic-trash-middle"] .tag {
-      font-family: "Roboto Mono", monospace;
-      font-weight: 500;
-      font-size: 18px;
-      letter-spacing: 0.22em;
-      color: rgba(255, 255, 255, 0.45);
-      text-transform: uppercase;
-      position: absolute;
-      left: 60px;
-      opacity: 0;
-    }
-    [data-composition-id="s05-magic-trash-middle"] .tag.t-magic { top: 178px; }
-    [data-composition-id="s05-magic-trash-middle"] .tag.t-trash { top: 618px; }
-
-    /* Red X cross-out — single stroke, swept via clip-path */
-    [data-composition-id="s05-magic-trash-middle"] .strike {
-      position: absolute;
-      left: 60px;
-      width: 620px;
-      height: 18px;
-      background: linear-gradient(90deg, transparent 0%, #E54848 10%, #E54848 90%, transparent 100%);
-      transform: skewX(-10deg);
-      filter: drop-shadow(0 0 18px rgba(229, 72, 72, 0.75));
-      clip-path: inset(0 100% 0 0);
-      box-shadow: 0 0 30px rgba(229, 72, 72, 0.4);
-    }
-    [data-composition-id="s05-magic-trash-middle"] .strike.s-magic {
-      top: 308px;
-    }
-    [data-composition-id="s05-magic-trash-middle"] .strike.s-trash {
-      top: 748px;
-    }
-
-    /* Copilot chip */
-    [data-composition-id="s05-magic-trash-middle"] .copilot-chip {
-      position: absolute;
-      left: 60px;
-      top: 870px;
-      padding: 10px 18px;
-      background: rgba(7, 18, 28, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      opacity: 0;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-    }
-    [data-composition-id="s05-magic-trash-middle"] .copilot-chip .c-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #a7e7ff, #7aa8ff);
-      box-shadow: 0 0 10px rgba(122, 168, 255, 0.8);
-    }
-    [data-composition-id="s05-magic-trash-middle"] .copilot-chip .c-label {
-      font-family: "Roboto Mono", monospace;
-      font-weight: 500;
-      font-size: 15px;
-      letter-spacing: 0.18em;
-      color: rgba(255, 255, 255, 0.8);
-      text-transform: uppercase;
-    }
-    [data-composition-id="s05-magic-trash-middle"] .copilot-chip .c-arrow {
-      font-family: "Roboto Mono", monospace;
-      font-size: 15px;
-      color: rgba(255, 255, 255, 0.5);
-      margin: 0 4px;
-    }
-    [data-composition-id="s05-magic-trash-middle"] .copilot-chip .c-note {
-      font-family: "Roboto Mono", monospace;
-      font-weight: 500;
-      font-size: 15px;
-      letter-spacing: 0.14em;
-      color: #f09025;
-      text-transform: uppercase;
-    }
-
-    /* "IN THE MIDDLE" payoff bar */
-    [data-composition-id="s05-magic-trash-middle"] .middle-band {
-      position: absolute;
-      left: 30px;
-      top: 440px;
-      width: 720px;
-      height: 110px;
-      background: linear-gradient(90deg,
-        rgba(55, 189, 248, 0.0) 0%,
-        rgba(55, 189, 248, 0.35) 25%,
-        rgba(55, 189, 248, 0.85) 50%,
-        rgba(55, 189, 248, 0.35) 75%,
-        rgba(55, 189, 248, 0.0) 100%);
-      filter: blur(14px);
-      opacity: 0;
-      transform: scaleX(0.3);
-      transform-origin: center;
-    }
-    [data-composition-id="s05-magic-trash-middle"] .middle-text {
-      position: absolute;
-      left: 30px;
-      top: 440px;
-      width: 720px;
-      height: 110px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "Montserrat", sans-serif;
-      font-weight: 900;
-      font-size: 68px;
-      letter-spacing: 0.04em;
-      background: linear-gradient(180deg, #ffffff 0%, #c8e4f8 60%, #6fb8e0 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      text-shadow:
-        0 0 30px rgba(55, 189, 248, 0.85),
-        0 0 70px rgba(55, 189, 248, 0.35);
-      opacity: 0;
-      text-transform: uppercase;
-    }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-
-  <!-- Left-side MAGIC group -->
-  <div class="tag t-magic">Myth · 01</div>
-  <div class="mtm-row mtm-magic">
-    <div class="word magic">MAGIC</div>
-  </div>
-  <div class="strike s-magic"></div>
-
-  <!-- Left-side TRASH group -->
-  <div class="tag t-trash">Myth · 02</div>
-  <div class="mtm-row mtm-trash">
-    <div class="word trash">TRASH</div>
-  </div>
-  <div class="strike s-trash"></div>
-
-  <!-- Copilot chip -->
-  <div class="copilot-chip">
-    <div class="c-dot"></div>
-    <div class="c-label">COPILOT</div>
-    <div class="c-arrow">→</div>
-    <div class="c-note">ONE TOOL · NOT THE WHOLE STACK</div>
-  </div>
-
-  <!-- Payoff — IN THE MIDDLE -->
-  <div class="middle-band"></div>
-  <div class="middle-text">IN THE MIDDLE</div>
-
-  <script>
-    (function () {
+  })(); </script> <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script> <div id="s05-root" data-composition-id="s05-magic-trash-middle" data-start="0" data-duration="11.60" data-width="1920" data-height="1080" style="position:absolute;inset:0"> <style>[data-composition-id=s05-magic-trash-middle] .mtm-row{position:absolute;left:60px;width:680px;display:flex;align-items:center;gap:26px}[data-composition-id=s05-magic-trash-middle] .mtm-magic{top:210px}[data-composition-id=s05-magic-trash-middle] .mtm-trash{top:650px}[data-composition-id=s05-magic-trash-middle] .word{font-family:Montserrat,sans-serif;font-weight:900;font-size:168px;line-height:.9;letter-spacing:-.02em;opacity:0;filter:drop-shadow(0 10px 28px rgba(0, 0, 0, .55));white-space:nowrap}[data-composition-id=s05-magic-trash-middle] .word.magic{background:linear-gradient(120deg,#9aceff 0,#e9a8ff 22%,#ffd166 44%,#9efff0 66%,#e9a8ff 88%,#9aceff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px rgba(180,130,255,.55)}[data-composition-id=s05-magic-trash-middle] .word.trash{color:#6e7788;text-shadow:0 0 24px rgba(60,70,90,.7);filter:drop-shadow(0 10px 20px rgba(0, 0, 0, .55)) grayscale(.3)}[data-composition-id=s05-magic-trash-middle] .tag{font-family:"Roboto Mono",monospace;font-weight:500;font-size:18px;letter-spacing:.22em;color:rgba(255,255,255,.45);text-transform:uppercase;position:absolute;left:60px;opacity:0}[data-composition-id=s05-magic-trash-middle] .tag.t-magic{top:178px}[data-composition-id=s05-magic-trash-middle] .tag.t-trash{top:618px}[data-composition-id=s05-magic-trash-middle] .strike{position:absolute;left:60px;width:620px;height:18px;background:linear-gradient(90deg,transparent 0,#e54848 10%,#e54848 90%,transparent 100%);transform:skewX(-10deg);filter:drop-shadow(0 0 18px rgba(229, 72, 72, .75));clip-path:inset(0 100% 0 0);box-shadow:0 0 30px rgba(229,72,72,.4)}[data-composition-id=s05-magic-trash-middle] .strike.s-magic{top:308px}[data-composition-id=s05-magic-trash-middle] .strike.s-trash{top:748px}[data-composition-id=s05-magic-trash-middle] .copilot-chip{position:absolute;left:60px;top:870px;padding:10px 18px;background:rgba(7,18,28,.82);border:1px solid rgba(255,255,255,.16);border-radius:999px;display:flex;align-items:center;gap:12px;opacity:0;box-shadow:0 8px 24px rgba(0,0,0,.5)}[data-composition-id=s05-magic-trash-middle] .copilot-chip .c-dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#a7e7ff,#7aa8ff);box-shadow:0 0 10px rgba(122,168,255,.8)}[data-composition-id=s05-magic-trash-middle] .copilot-chip .c-label{font-family:"Roboto Mono",monospace;font-weight:500;font-size:15px;letter-spacing:.18em;color:rgba(255,255,255,.8);text-transform:uppercase}[data-composition-id=s05-magic-trash-middle] .copilot-chip .c-arrow{font-family:"Roboto Mono",monospace;font-size:15px;color:rgba(255,255,255,.5);margin:0 4px}[data-composition-id=s05-magic-trash-middle] .copilot-chip .c-note{font-family:"Roboto Mono",monospace;font-weight:500;font-size:15px;letter-spacing:.14em;color:#f09025;text-transform:uppercase}[data-composition-id=s05-magic-trash-middle] .middle-band{position:absolute;left:30px;top:440px;width:720px;height:110px;background:linear-gradient(90deg,rgba(55,189,248,0) 0,rgba(55,189,248,.35) 25%,rgba(55,189,248,.85) 50%,rgba(55,189,248,.35) 75%,rgba(55,189,248,0) 100%);filter:blur(14px);opacity:0;transform:scaleX(.3);transform-origin:center}[data-composition-id=s05-magic-trash-middle] .middle-text{position:absolute;left:30px;top:440px;width:720px;height:110px;display:flex;align-items:center;justify-content:center;font-family:Montserrat,sans-serif;font-weight:900;font-size:68px;letter-spacing:.04em;background:linear-gradient(180deg,#fff 0,#c8e4f8 60%,#6fb8e0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 30px rgba(55,189,248,.85),0 0 70px rgba(55,189,248,.35);opacity:0;text-transform:uppercase}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <div class="tag t-magic">Myth · 01</div> <div class="mtm-row mtm-magic"> <div class="word magic">MAGIC</div> </div> <div class="strike s-magic"></div> <div class="tag t-trash">Myth · 02</div> <div class="mtm-row mtm-trash"> <div class="word trash">TRASH</div> </div> <div class="strike s-trash"></div> <div class="copilot-chip"> <div class="c-dot"></div> <div class="c-label">COPILOT</div> <div class="c-arrow">→</div> <div class="c-note">ONE TOOL · NOT THE WHOLE STACK</div> </div> <div class="middle-band"></div> <div class="middle-text">IN THE MIDDLE</div> <script> (function () {
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
 
@@ -320,6 +111,4 @@
 
       tl.to({}, { duration: 11.60 }, 0);
       window.__timelines["s05-magic-trash-middle"] = tl;
-    })();
-  </script>
-</div>
+    })(); </script> </div> 

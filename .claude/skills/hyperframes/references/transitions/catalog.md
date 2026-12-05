@@ -30,7 +30,7 @@ These cause real bugs if violated.
 
 ## Shader Transitions
 
-Shader setup, WebGL init, capture, and fragment shaders are handled by `@arckhe-hyperframes/shader-transitions` (`packages/shader-transitions/`). Read the package source for API details. Compositions using shaders must follow the CSS rules in [transitions.md](../transitions.md) § "Shader-Compatible CSS Rules".
+Shader setup, WebGL init, capture, and fragment shaders are handled by `@arckhe-hyperframes/shader-transitions` (`packages/shader-transitions/`). Read the package source for API details. Compositions using shaders must follow the CSS rules in [transitions.md](https://linnoff88-dev.github.io/arckhe-hyperframes/) § "Shader-Compatible CSS Rules".
 
 ## Scene Template
 
@@ -98,19 +98,19 @@ All code examples use `old` for the outgoing scene-inner selector and `new` for 
 
 | Type           | Transitions                                          | Reference                                  |
 | -------------- | ---------------------------------------------------- | ------------------------------------------ |
-| Push           | Push slide, vertical push, elastic push, squeeze     | [css-push.md](./css-push.md)               |
-| Radial / Shape | Circle iris, diamond iris, diagonal split            | [css-radial.md](./css-radial.md)           |
-| 3D             | 3D card flip                                         | [css-3d.md](./css-3d.md)                   |
-| Scale / Zoom   | Zoom through, zoom out                               | [css-scale.md](./css-scale.md)             |
-| Dissolve       | Crossfade, blur crossfade, focus pull, color dip     | [css-dissolve.md](./css-dissolve.md)       |
-| Cover          | Staggered blocks, horizontal blinds, vertical blinds | [css-cover.md](./css-cover.md)             |
-| Light          | Light leak, overexposure burn, film burn             | [css-light.md](./css-light.md)             |
-| Distortion     | Glitch, chromatic aberration, ripple, VHS tape       | [css-distortion.md](./css-distortion.md)   |
-| Mechanical     | Shutter, clock wipe                                  | [css-mechanical.md](./css-mechanical.md)   |
-| Grid           | Grid dissolve                                        | [css-grid.md](./css-grid.md)               |
-| Other          | Gravity drop, morph circle                           | [css-other.md](./css-other.md)             |
-| Blur           | Blur through, directional blur                       | [css-blur.md](./css-blur.md)               |
-| Destruction    | Page burn                                            | [css-destruction.md](./css-destruction.md) |
+| Push           | Push slide, vertical push, elastic push, squeeze     | [css-push.md](https://linnoff88-dev.github.io/arckhe-hyperframes/)               |
+| Radial / Shape | Circle iris, diamond iris, diagonal split            | [css-radial.md](https://linnoff88-dev.github.io/arckhe-hyperframes/)           |
+| 3D             | 3D card flip                                         | [css-3d.md](https://linnoff88-dev.github.io/arckhe-hyperframes/)                   |
+| Scale / Zoom   | Zoom through, zoom out                               | [css-scale.md](https://linnoff88-dev.github.io/arckhe-hyperframes/)             |
+| Dissolve       | Crossfade, blur crossfade, focus pull, color dip     | [css-dissolve.md](https://linnoff88-dev.github.io/arckhe-hyperframes/)       |
+| Cover          | Staggered blocks, horizontal blinds, vertical blinds | [css-cover.md](https://linnoff88-dev.github.io/arckhe-hyperframes/)             |
+| Light          | Light leak, overexposure burn, film burn             | [css-light.md](https://linnoff88-dev.github.io/arckhe-hyperframes/)             |
+| Distortion     | Glitch, chromatic aberration, ripple, VHS tape       | [css-distortion.md](https://linnoff88-dev.github.io/arckhe-hyperframes/)   |
+| Mechanical     | Shutter, clock wipe                                  | [css-mechanical.md](https://linnoff88-dev.github.io/arckhe-hyperframes/)   |
+| Grid           | Grid dissolve                                        | [css-grid.md](https://linnoff88-dev.github.io/arckhe-hyperframes/)               |
+| Other          | Gravity drop, morph circle                           | [css-other.md](https://linnoff88-dev.github.io/arckhe-hyperframes/)             |
+| Blur           | Blur through, directional blur                       | [css-blur.md](https://linnoff88-dev.github.io/arckhe-hyperframes/)               |
+| Destruction    | Page burn                                            | [css-destruction.md](https://linnoff88-dev.github.io/arckhe-hyperframes/) |
 
 ## Shader Transitions
 

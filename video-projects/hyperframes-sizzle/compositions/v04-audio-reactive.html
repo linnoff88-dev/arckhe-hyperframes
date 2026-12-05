@@ -1,207 +1,35 @@
-<template id="v04-audio-reactive-template">
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
-  <div
-    data-composition-id="v04-audio-reactive"
-    data-start="0"
-    data-duration="8"
-    data-width="1920"
-    data-height="1080"
-  >
-    <div class="v04-root">
-      <div class="v04-bg-pulse" id="v04-bg-pulse"></div>
-      <div class="v04-grid" id="v04-grid"></div>
-
-      <!-- Radial frequency ring: 72 bars arranged in a circle -->
-      <div class="v04-ring" id="v04-ring"></div>
-
-      <!-- Central waveform (svg) -->
-      <svg class="v04-wave" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet">
-        <path id="v04-wave-path" d="" fill="none" stroke="#37bdf8" stroke-width="4" opacity="0.9"/>
-        <path id="v04-wave-path-glow" d="" fill="none" stroke="#37bdf8" stroke-width="14" opacity="0.35" filter="blur(6px)"/>
-      </svg>
-
-      <!-- Center label -->
-      <div class="v04-center">
-        <div class="v04-kicker">BEAT SYNC ENGINE</div>
-        <div class="v04-title">AUDIO-<span class="v04-hot">REACTIVE</span><br/>BY DEFAULT</div>
-      </div>
-
-      <!-- BPM readout -->
-      <div class="v04-bpm">
-        <div class="v04-bpm-num" id="v04-bpm-num">80</div>
-        <div class="v04-bpm-lbl">BPM · LIVE</div>
-      </div>
-
-      <!-- Freq labels -->
-      <div class="v04-freq v04-freq-l">BASS<br/><span>→ SCALE</span></div>
-      <div class="v04-freq v04-freq-r">TREBLE<br/><span>→ GLOW</span></div>
-    </div>
-
-    <style>
-      [data-composition-id="v04-audio-reactive"] {
-        position: absolute;
-        inset: 0;
-        overflow: hidden;
-      }
-      [data-composition-id="v04-audio-reactive"] .v04-root {
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(ellipse 80% 70% at 50% 50%, #0a1c2e 0%, #050b13 70%, #02060c 100%);
-      }
-      [data-composition-id="v04-audio-reactive"] .v04-bg-pulse {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 1600px;
-        height: 1600px;
-        transform: translate(-50%, -50%) scale(1);
-        background: radial-gradient(circle, rgba(55,189,248,0.15) 0%, transparent 50%);
-        will-change: transform, opacity;
-      }
-      [data-composition-id="v04-audio-reactive"] .v04-grid {
-        position: absolute;
-        inset: -60px;
-        background-image:
-          linear-gradient(rgba(55,189,248,0.08) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(55,189,248,0.08) 1px, transparent 1px);
-        background-size: 60px 60px;
-        will-change: transform, opacity;
-      }
-      [data-composition-id="v04-audio-reactive"] .v04-ring {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 820px;
-        height: 820px;
-        transform: translate(-50%, -50%);
-        will-change: transform;
-      }
-      [data-composition-id="v04-audio-reactive"] .v04-bar {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 6px;
-        background: linear-gradient(180deg, #37bdf8 0%, rgba(55,189,248,0.3) 100%);
-        transform-origin: 50% 0%;
-        border-radius: 3px;
-        will-change: transform, height;
-        box-shadow: 0 0 8px rgba(55,189,248,0.5);
-      }
-      [data-composition-id="v04-audio-reactive"] .v04-wave {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-      }
-      [data-composition-id="v04-audio-reactive"] .v04-center {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        text-align: center;
-        z-index: 2;
-      }
-      [data-composition-id="v04-audio-reactive"] .v04-kicker {
-        font-family: "Roboto Mono", monospace;
-        font-weight: 500;
-        font-size: 22px;
-        letter-spacing: 0.42em;
-        color: #37bdf8;
-        margin-bottom: 20px;
-        opacity: 0;
-      }
-      [data-composition-id="v04-audio-reactive"] .v04-title {
-        font-family: "Montserrat", sans-serif;
-        font-weight: 900;
-        font-size: 130px;
-        color: #f5f7fa;
-        letter-spacing: -0.025em;
-        line-height: 1;
-        opacity: 0;
-        text-shadow: 0 0 40px rgba(55,189,248,0.4);
-      }
-      [data-composition-id="v04-audio-reactive"] .v04-hot {
-        color: #f09025;
-        text-shadow: 0 0 40px rgba(240,144,37,0.6);
-      }
-      [data-composition-id="v04-audio-reactive"] .v04-bpm {
-        position: absolute;
-        top: 60px;
-        right: 80px;
-        text-align: right;
-        opacity: 0;
-      }
-      [data-composition-id="v04-audio-reactive"] .v04-bpm-num {
-        font-family: "Montserrat", sans-serif;
-        font-weight: 900;
-        font-size: 120px;
-        line-height: 0.9;
-        color: #f09025;
-        text-shadow: 0 0 30px rgba(240,144,37,0.6);
-      }
-      [data-composition-id="v04-audio-reactive"] .v04-bpm-lbl {
-        font-family: "Roboto Mono", monospace;
-        font-weight: 700;
-        font-size: 18px;
-        letter-spacing: 0.32em;
-        color: #37bdf8;
-      }
-      [data-composition-id="v04-audio-reactive"] .v04-freq {
-        position: absolute;
-        font-family: "Roboto Mono", monospace;
-        font-weight: 700;
-        font-size: 22px;
-        color: #f5f7fa;
-        letter-spacing: 0.22em;
-        line-height: 1.4;
-        opacity: 0;
-      }
-      [data-composition-id="v04-audio-reactive"] .v04-freq span {
-        color: #37bdf8;
-        font-weight: 500;
-      }
-      [data-composition-id="v04-audio-reactive"] .v04-freq-l {
-        bottom: 90px;
-        left: 80px;
-      }
-      [data-composition-id="v04-audio-reactive"] .v04-freq-r {
-        bottom: 90px;
-        right: 80px;
-        text-align: right;
-      }
-    
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-
-    <script>
-      (function () {
+<script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script><template id="v04-audio-reactive-template"> <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script> <div data-composition-id="v04-audio-reactive" data-start="0" data-duration="8" data-width="1920" data-height="1080"> <div class="v04-root"> <div class="v04-bg-pulse" id="v04-bg-pulse"></div> <div class="v04-grid" id="v04-grid"></div> <div class="v04-ring" id="v04-ring"></div> <svg class="v04-wave" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet"> <path id="v04-wave-path" d="" fill="none" stroke="#37bdf8" stroke-width="4" opacity="0.9"/> <path id="v04-wave-path-glow" d="" fill="none" stroke="#37bdf8" stroke-width="14" opacity="0.35" filter="blur(6px)"/> </svg> <div class="v04-center"> <div class="v04-kicker">BEAT SYNC ENGINE</div> <div class="v04-title">AUDIO-<span class="v04-hot">REACTIVE</span><br>BY DEFAULT</div> </div> <div class="v04-bpm"> <div class="v04-bpm-num" id="v04-bpm-num">80</div> <div class="v04-bpm-lbl">BPM · LIVE</div> </div> <div class="v04-freq v04-freq-l">BASS<br><span>→ SCALE</span></div> <div class="v04-freq v04-freq-r">TREBLE<br><span>→ GLOW</span></div> </div> <style>[data-composition-id=v04-audio-reactive]{position:absolute;inset:0;overflow:hidden}[data-composition-id=v04-audio-reactive] .v04-root{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 50%,#0a1c2e 0,#050b13 70%,#02060c 100%)}[data-composition-id=v04-audio-reactive] .v04-bg-pulse{position:absolute;top:50%;left:50%;width:1600px;height:1600px;transform:translate(-50%,-50%) scale(1);background:radial-gradient(circle,rgba(55,189,248,.15) 0,transparent 50%);will-change:transform,opacity}[data-composition-id=v04-audio-reactive] .v04-grid{position:absolute;inset:-60px;background-image:linear-gradient(rgba(55,189,248,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(55,189,248,.08) 1px,transparent 1px);background-size:60px 60px;will-change:transform,opacity}[data-composition-id=v04-audio-reactive] .v04-ring{position:absolute;top:50%;left:50%;width:820px;height:820px;transform:translate(-50%,-50%);will-change:transform}[data-composition-id=v04-audio-reactive] .v04-bar{position:absolute;top:50%;left:50%;width:6px;background:linear-gradient(180deg,#37bdf8 0,rgba(55,189,248,.3) 100%);transform-origin:50% 0%;border-radius:3px;will-change:transform,height;box-shadow:0 0 8px rgba(55,189,248,.5)}[data-composition-id=v04-audio-reactive] .v04-wave{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}[data-composition-id=v04-audio-reactive] .v04-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;z-index:2}[data-composition-id=v04-audio-reactive] .v04-kicker{font-family:"Roboto Mono",monospace;font-weight:500;font-size:22px;letter-spacing:.42em;color:#37bdf8;margin-bottom:20px;opacity:0}[data-composition-id=v04-audio-reactive] .v04-title{font-family:Montserrat,sans-serif;font-weight:900;font-size:130px;color:#f5f7fa;letter-spacing:-.025em;line-height:1;opacity:0;text-shadow:0 0 40px rgba(55,189,248,.4)}[data-composition-id=v04-audio-reactive] .v04-hot{color:#f09025;text-shadow:0 0 40px rgba(240,144,37,.6)}[data-composition-id=v04-audio-reactive] .v04-bpm{position:absolute;top:60px;right:80px;text-align:right;opacity:0}[data-composition-id=v04-audio-reactive] .v04-bpm-num{font-family:Montserrat,sans-serif;font-weight:900;font-size:120px;line-height:.9;color:#f09025;text-shadow:0 0 30px rgba(240,144,37,.6)}[data-composition-id=v04-audio-reactive] .v04-bpm-lbl{font-family:"Roboto Mono",monospace;font-weight:700;font-size:18px;letter-spacing:.32em;color:#37bdf8}[data-composition-id=v04-audio-reactive] .v04-freq{position:absolute;font-family:"Roboto Mono",monospace;font-weight:700;font-size:22px;color:#f5f7fa;letter-spacing:.22em;line-height:1.4;opacity:0}[data-composition-id=v04-audio-reactive] .v04-freq span{color:#37bdf8;font-weight:500}[data-composition-id=v04-audio-reactive] .v04-freq-l{bottom:90px;left:80px}[data-composition-id=v04-audio-reactive] .v04-freq-r{bottom:90px;right:80px;text-align:right}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <script> (function () {
         window.__timelines = window.__timelines || {};
         const tl = gsap.timeline({ paused: true });
         const root = '[data-composition-id="v04-audio-reactive"]';
@@ -293,7 +121,4 @@
         tl.to(`${root} .v04-root`, { scale: 1.05, opacity: 0.85, duration: 0.5, ease: "power2.in" }, 7.5);
 
         window.__timelines["v04-audio-reactive"] = tl;
-      })();
-    </script>
-  </div>
-</template>
+      })(); </script> </div> </template> 

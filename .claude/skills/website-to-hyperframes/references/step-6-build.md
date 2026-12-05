@@ -5,7 +5,7 @@
 - **DESIGN.md** — your color palette, fonts, components, and Do's/Don'ts. Every composition must use EXACT hex colors and font families from this file. If it says "white backgrounds" — use white, not dark.
 - **STORYBOARD.md** — the beat-by-beat plan you're executing. Each beat specifies assets, animations, transitions, and which techniques to use.
 - **`extracted/asset-descriptions.md`** — when the storyboard assigns an asset to a beat, re-read the description to understand what it shows and how to position/style it correctly.
-- **[techniques.md](techniques.md)** — code patterns for the 10 visual techniques. When the storyboard says "SVG path drawing" or "per-word kinetic typography" — read the code pattern from this file and adapt it.
+- **[https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)** — code patterns for the 10 visual techniques. When the storyboard says "SVG path drawing" or "per-word kinetic typography" — read the code pattern from this file and adapt it.
 - **transcript.json** — word-level timestamps that drive scene durations.
 
 **Split the work: spawn a sub-agent for each beat.** By this step your context is full of captured data, DESIGN.md, SCRIPT, STORYBOARD, and transcript. Building compositions on top of all that means the detailed rules below compete with thousands of tokens of prior work. Each sub-agent gets a fresh context focused on one beat — dramatically better output.
@@ -29,7 +29,7 @@ FONTS — use @font-face with the captured font files, NOT Google Fonts:
 @font-face { font-family: 'BrandFont'; src: url('../assets/fonts/BrandFont-Regular.woff2'); }
 
 Read DESIGN.md for exact colors and Do's/Don'ts.
-Read techniques.md for animation code patterns.
+Read https://linnoff88-dev.github.io/arckhe-hyperframes/ for animation code patterns.
 Invoke /hyperframes for composition structure rules.
 ```
 
@@ -131,7 +131,7 @@ Read the summaries. Fix every flag: offscreen, collision, invisible, pacing issu
 Never embed a raw flat image. Every image must have motion treatment:
 
 - **Perspective tilt**: use `gsap.set(el, { transformPerspective: 1200, rotationY: -8 })` + `box-shadow` — creates depth. Do NOT use CSS `transform: perspective(...)` as GSAP will overwrite it.
-- **Slow zoom (Ken Burns)**: GSAP `scale: 1` → `1.04` over beat duration — makes photos cARCKHÉtic
+- **Slow zoom (Ken Burns)**: GSAP `scale: 1` → `1.04` over beat duration — makes photos cinematic
 - **Device frame**: Wrap in a laptop/phone shape using CSS `border-radius` and `box-shadow`
 - **Floating UI**: Extract a key element and animate it at a different z-depth for parallax
 - **Scroll reveal**: Clip the image to a viewport window and animate `y` position

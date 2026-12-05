@@ -1,234 +1,35 @@
-<!doctype html>
-<html lang="en">
-  <head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-    <meta charset="UTF-8" />
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
-    <style>
-      @import url("https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&family=JetBrains+Mono:wght@400;700&family=Lato:wght@400;700&display=block");
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        width: 1920px;
-        height: 1080px;
-        overflow: hidden;
-      }
-    </style>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-  <body>
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="4"
-      data-width="1920"
-      data-height="1080"
-    >
-      <style>
-        [data-composition-id="main"] {
-          width: 1920px;
-          height: 1080px;
-          overflow: hidden;
-          position: relative;
-          background: #03071e;
+<!doctype html> <html lang="en"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
         }
-
-        /* Blueprint grid */
-        .bp-grid {
-          position: absolute;
-          inset: 0;
-          background-image:
-            linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-          background-size: 40px 40px;
-          pointer-events: none;
-        }
-
-        /* Layout */
-        .bp-left {
-          position: absolute;
-          left: 0;
-          top: 0;
-          bottom: 0;
-          width: 1200px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-        .bp-right {
-          position: absolute;
-          right: 0;
-          top: 0;
-          bottom: 0;
-          width: 720px;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          padding: 60px 60px 60px 40px;
-        }
-        .bp-divider {
-          position: absolute;
-          left: 1200px;
-          top: 60px;
-          bottom: 60px;
-          width: 1px;
-          background: #ffba08;
-          opacity: 0.15;
-        }
-        .bp-number {
-          font-family: "Space Mono", monospace;
-          font-size: 14px;
-          font-weight: 700;
-          letter-spacing: 0.4em;
-          text-transform: uppercase;
-          position: absolute;
-          top: 40px;
-          left: 60px;
-          color: #ffba08;
-        }
-
-        /* Right panel typography */
-        .bp-name {
-          font-family: "Bebas Neue", sans-serif;
-          font-size: 38px;
-          letter-spacing: 0.08em;
-          margin-bottom: 20px;
-          color: #ffba08;
-        }
-        .bp-plabel {
-          font-family: "Space Mono", monospace;
-          font-size: 11px;
-          font-weight: 700;
-          letter-spacing: 0.3em;
-          text-transform: uppercase;
-          margin-bottom: 10px;
-          color: #ffba08;
-          opacity: 0.5;
-        }
-        .bp-prompt {
-          font-family: "JetBrains Mono", monospace;
-          font-size: 20px;
-          line-height: 1.6;
-          padding: 16px 20px;
-          border-radius: 6px;
-          margin-bottom: 20px;
-          color: #ffba08;
-          background: rgba(255, 186, 8, 0.06);
-          border: 1px solid rgba(255, 186, 8, 0.12);
-        }
-        .bp-desc {
-          font-family: "Lato", sans-serif;
-          font-size: 17px;
-          line-height: 1.6;
-          color: #888;
-          opacity: 0.55;
-        }
-
-        /* GL scenes (hidden, just for texture capture) */
-        .scene {
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 1200px;
-          height: 1080px;
-          overflow: hidden;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-        .scene-label {
-          font-family: "Bebas Neue", sans-serif;
-          font-size: 140px;
-          letter-spacing: 0.06em;
-          opacity: 0.12;
-        }
-      
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-
-      <div class="bp-grid"></div>
-      <div class="bp-divider"></div>
-      <div class="bp-number">12 / 14</div>
-
-      <!-- GL demo scenes (captured as textures, then hidden) -->
-      <div id="s1" class="scene" style="background: #03071e">
-        <div class="scene-label" style="color: #ffba08">SCENE A</div>
-      </div>
-      <div id="s2" class="scene" style="background: #ffba08; opacity: 0">
-        <div class="scene-label" style="color: #03071e">SCENE B</div>
-      </div>
-
-      <!-- GL canvas (left panel only) -->
-      <canvas
-        id="gl-canvas"
-        width="1200"
-        height="1080"
-        style="
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 1200px;
-          height: 1080px;
-          z-index: 10;
-          pointer-events: none;
-          display: none;
-        "
-      >
-      </canvas>
-
-      <!-- Right panel metadata -->
-      <div class="bp-right">
-        <div class="bp-name">Flash Through White</div>
-        <div class="bp-plabel">Prompt</div>
-        <div class="bp-prompt">"use flash through white shader transition"</div>
-        <div class="bp-desc">
-          Both scenes brighten to a white midpoint. Works on dark backgrounds where
-          color-dip-to-black is invisible.
-        </div>
-      </div>
-
-      <div
-        id="driver"
-        data-start="0"
-        data-duration="4"
-        data-track-index="0"
-        style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"
-      ></div>
-    </div>
-
-    <script>
-      window.__timelines = window.__timelines || {};
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script> <style>@import url(https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&family=JetBrains+Mono:wght@400;700&family=Lato:wght@400;700&display=block);*{margin:0;padding:0;box-sizing:border-box}body,html{width:1920px;height:1080px;overflow:hidden}</style> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body> <div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1920" data-height="1080"> <style>[data-composition-id=main]{width:1920px;height:1080px;overflow:hidden;position:relative;background:#03071e}.bp-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:40px 40px;pointer-events:none}.bp-left{position:absolute;left:0;top:0;bottom:0;width:1200px;display:flex;align-items:center;justify-content:center}.bp-right{position:absolute;right:0;top:0;bottom:0;width:720px;display:flex;flex-direction:column;justify-content:center;padding:60px 60px 60px 40px}.bp-divider{position:absolute;left:1200px;top:60px;bottom:60px;width:1px;background:#ffba08;opacity:.15}.bp-number{font-family:"Space Mono",monospace;font-size:14px;font-weight:700;letter-spacing:.4em;text-transform:uppercase;position:absolute;top:40px;left:60px;color:#ffba08}.bp-name{font-family:"Bebas Neue",sans-serif;font-size:38px;letter-spacing:.08em;margin-bottom:20px;color:#ffba08}.bp-plabel{font-family:"Space Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;margin-bottom:10px;color:#ffba08;opacity:.5}.bp-prompt{font-family:"JetBrains Mono",monospace;font-size:20px;line-height:1.6;padding:16px 20px;border-radius:6px;margin-bottom:20px;color:#ffba08;background:rgba(255,186,8,.06);border:1px solid rgba(255,186,8,.12)}.bp-desc{font-family:Lato,sans-serif;font-size:17px;line-height:1.6;color:#888;opacity:.55}.scene{position:absolute;top:0;left:0;width:1200px;height:1080px;overflow:hidden;display:flex;align-items:center;justify-content:center}.scene-label{font-family:"Bebas Neue",sans-serif;font-size:140px;letter-spacing:.06em;opacity:.12}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <div class="bp-grid"></div> <div class="bp-divider"></div> <div class="bp-number">12 / 14</div> <div id="s1" class="scene" style="background:#03071e"> <div class="scene-label" style="color:#ffba08">SCENE A</div> </div> <div id="s2" class="scene" style="background:#ffba08;opacity:0"> <div class="scene-label" style="color:#03071e">SCENE B</div> </div> <canvas id="gl-canvas" width="1200" height="1080" style="position:absolute;top:0;left:0;width:1200px;height:1080px;z-index:10;pointer-events:none;display:none"> </canvas> <div class="bp-right"> <div class="bp-name">Flash Through White</div> <div class="bp-plabel">Prompt</div> <div class="bp-prompt">"use flash through white shader transition"</div> <div class="bp-desc"> Both scenes brighten to a white midpoint. Works on dark backgrounds where color-dip-to-black is invisible. </div> </div> <div id="driver" data-start="0" data-duration="4" data-track-index="0" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></div> </div> <script> window.__timelines = window.__timelines || {};
       var glCanvas = document.getElementById("gl-canvas");
       var gl = glCanvas.getContext("webgl", { preserveDrawingBuffer: true });
       if (!gl) {
@@ -389,7 +190,45 @@
         });
         tl.to({ v: 0 }, { v: 1, duration: 4, ease: "none" }, 0);
         window.__timelines["main"] = tl;
-      } // end if (gl)
-    </script>
-  </body>
-</html>
+      } // end if (gl) </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

@@ -1,284 +1,35 @@
-<template id="beat-5-pip-template">
-  <div
-    data-composition-id="beat-5-pip"
-    data-start="0"
-    data-duration="10.33"
-    data-width="1920"
-    data-height="1080"
-  >
-    <!-- BG — covers the whole frame with dark navy. In the PiP window area
-         (x>1340) the root face-wrapper sits on top, so this BG only actually
-         reads on the left ~1340px. Grid lines + starfield drift add the
-         "techy control room" texture without being busy. -->
-    <div class="b5-bg"></div>
-    <div class="b5-grid"></div>
-    <div class="b5-stars"></div>
-    <div class="b5-vignette"></div>
-    <!-- Glow pool behind the PiP — orange halo seeping out of the face window -->
-    <div class="b5-pip-halo"></div>
-
-    <!-- Side hit #1: "Natural language." Anchors to "using my natural language"
-         at master 15.42–16.40 → local 2.58–3.56. -->
-    <div class="b5-hit b5-hit-1">
-      <div class="b5-hit-kicker">INPUT</div>
-      <div class="b5-hit-title">
-        <span class="b5-hit-word">Natural</span>
-        <span class="b5-hit-word">language.</span>
-      </div>
-      <div class="b5-hit-sub">Describe it. Claude builds it.</div>
-    </div>
-
-    <!-- Side hit #2: "No code required." Anchors to "You don't have to know how
-         to code at all" at master 17.08–18.26 → local 4.24–5.42. -->
-    <div class="b5-hit b5-hit-2">
-      <div class="b5-hit-kicker">BARRIER</div>
-      <div class="b5-hit-title">
-        <span class="b5-hit-word">No code</span>
-        <span class="b5-hit-word">required.</span>
-      </div>
-      <div class="b5-hit-strike">
-        <span>for (const pixel of frame) { ... }</span>
-      </div>
-    </div>
-
-    <!-- Outro CTA — "Let's get into it." Anchors to "let's just get straight
-         into the video" at master 21.84–22.62 → local 9.00–9.78. Holds to end. -->
-    <div class="b5-outro">
-      <div class="b5-outro-tick"></div>
-      <div class="b5-outro-eyebrow">WATCH THIS</div>
-      <div class="b5-outro-title">
-        Let's get<br/>into it.
-      </div>
-      <div class="b5-outro-bar"></div>
-    </div>
-
-    <style>
-      [data-composition-id="beat-5-pip"] {
-        position: absolute;
-        inset: 0;
-        overflow: hidden;
-        font-family: "Inter", sans-serif;
-      }
-      [data-composition-id="beat-5-pip"] .b5-bg {
-        position: absolute;
-        inset: 0;
-        background:
-          radial-gradient(ellipse at 25% 40%,
-            rgba(217, 119, 87, 0.10) 0%,
-            transparent 55%),
-          radial-gradient(ellipse at 70% 80%,
-            rgba(40, 90, 160, 0.08) 0%,
-            transparent 60%),
-          #05080f;
-      }
-      [data-composition-id="beat-5-pip"] .b5-grid {
-        position: absolute;
-        inset: 0;
-        background-image:
-          repeating-linear-gradient(0deg,
-            rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 90px),
-          repeating-linear-gradient(90deg,
-            rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 90px);
-        mask-image: radial-gradient(ellipse at 30% 50%,
-          #000 40%, transparent 85%);
-      }
-      [data-composition-id="beat-5-pip"] .b5-stars {
-        position: absolute;
-        inset: 0;
-        /* Deterministic starfield: 40 sin/cos-hashed radial gradients. Built in
-           JS below so we can compute positions from a seeded sequence instead
-           of Math.random(). */
-      }
-      [data-composition-id="beat-5-pip"] .b5-star {
-        position: absolute;
-        width: 3px;
-        height: 3px;
-        border-radius: 50%;
-        background: #fff;
-        box-shadow: 0 0 6px #fff;
-      }
-      [data-composition-id="beat-5-pip"] .b5-vignette {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        background: radial-gradient(ellipse at center,
-          transparent 35%,
-          rgba(0, 0, 0, 0.55) 95%);
-      }
-      [data-composition-id="beat-5-pip"] .b5-pip-halo {
-        position: absolute;
-        top: -100px;
-        right: -100px;
-        width: 900px;
-        height: 1200px;
-        background: radial-gradient(ellipse at 70% 50%,
-          rgba(217, 119, 87, 0.22) 0%,
-          rgba(217, 119, 87, 0.05) 45%,
-          transparent 70%);
-        filter: blur(30px);
-        pointer-events: none;
-      }
-
-      /* ---------- Side hits ---------- */
-      [data-composition-id="beat-5-pip"] .b5-hit {
-        position: absolute;
-        top: 50%;
-        left: 130px;
-        transform: translateY(-50%);
-        width: 1080px;
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-        opacity: 0;
-      }
-      [data-composition-id="beat-5-pip"] .b5-hit-kicker {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 22px;
-        font-weight: 700;
-        letter-spacing: 0.42em;
-        color: #d97757;
-        text-shadow: 0 0 16px rgba(217, 119, 87, 0.6);
-      }
-      [data-composition-id="beat-5-pip"] .b5-hit-title {
-        font-size: 136px;
-        font-weight: 900;
-        line-height: 0.95;
-        letter-spacing: -0.03em;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0 28px;
-      }
-      [data-composition-id="beat-5-pip"] .b5-hit-word {
-        display: inline-block;
-        background: linear-gradient(180deg, #ffffff 0%, #b8b8b8 62%, #f1f1f1 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        text-shadow:
-          0 0 26px rgba(255, 255, 255, 0.35),
-          0 0 50px rgba(255, 255, 255, 0.14);
-      }
-      [data-composition-id="beat-5-pip"] .b5-hit-2 .b5-hit-word:last-child {
-        /* Claude orange on "required." for emphasis. */
-        background: linear-gradient(180deg, #ffffff 0%, #f5b39a 55%, #d97757 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-      }
-      [data-composition-id="beat-5-pip"] .b5-hit-sub {
-        margin-top: 8px;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 28px;
-        font-weight: 500;
-        color: rgba(255, 255, 255, 0.68);
-        letter-spacing: 0.02em;
-      }
-      [data-composition-id="beat-5-pip"] .b5-hit-strike {
-        margin-top: 8px;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 26px;
-        font-weight: 500;
-        color: rgba(255, 255, 255, 0.45);
-        letter-spacing: 0.01em;
-      }
-      [data-composition-id="beat-5-pip"] .b5-hit-strike span {
-        position: relative;
-        display: inline-block;
-        padding: 4px 8px;
-        background: rgba(255, 255, 255, 0.03);
-        border-radius: 6px;
-      }
-      [data-composition-id="beat-5-pip"] .b5-hit-strike span::after {
-        content: "";
-        position: absolute;
-        top: 50%;
-        left: 8px;
-        width: 0;
-        height: 2px;
-        background: #d97757;
-        box-shadow: 0 0 10px #d97757;
-      }
-
-      /* ---------- Outro CTA ---------- */
-      [data-composition-id="beat-5-pip"] .b5-outro {
-        position: absolute;
-        top: 50%;
-        left: 130px;
-        transform: translateY(-50%);
-        width: 1080px;
-        display: flex;
-        flex-direction: column;
-        gap: 22px;
-        opacity: 0;
-      }
-      [data-composition-id="beat-5-pip"] .b5-outro-tick {
-        width: 80px;
-        height: 6px;
-        background: #d97757;
-        border-radius: 3px;
-        box-shadow: 0 0 18px rgba(217, 119, 87, 0.8);
-      }
-      [data-composition-id="beat-5-pip"] .b5-outro-eyebrow {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 22px;
-        font-weight: 700;
-        letter-spacing: 0.42em;
-        color: #d97757;
-        text-shadow: 0 0 16px rgba(217, 119, 87, 0.6);
-      }
-      [data-composition-id="beat-5-pip"] .b5-outro-title {
-        font-size: 160px;
-        font-weight: 900;
-        line-height: 0.92;
-        letter-spacing: -0.03em;
-        background: linear-gradient(180deg, #ffffff 0%, #f5b39a 60%, #d97757 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        text-shadow:
-          0 0 40px rgba(255, 255, 255, 0.3),
-          0 0 80px rgba(217, 119, 87, 0.35);
-      }
-      [data-composition-id="beat-5-pip"] .b5-outro-bar {
-        margin-top: 8px;
-        width: 280px;
-        height: 4px;
-        background: linear-gradient(90deg, #d97757, rgba(217,119,87,0));
-        border-radius: 2px;
-        box-shadow: 0 0 14px rgba(217, 119, 87, 0.6);
-      }
-    
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
-    <script>
-      (() => {
+<script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script><template id="beat-5-pip-template"> <div data-composition-id="beat-5-pip" data-start="0" data-duration="10.33" data-width="1920" data-height="1080"> <div class="b5-bg"></div> <div class="b5-grid"></div> <div class="b5-stars"></div> <div class="b5-vignette"></div> <div class="b5-pip-halo"></div> <div class="b5-hit b5-hit-1"> <div class="b5-hit-kicker">INPUT</div> <div class="b5-hit-title"> <span class="b5-hit-word">Natural</span> <span class="b5-hit-word">language.</span> </div> <div class="b5-hit-sub">Describe it. Claude builds it.</div> </div> <div class="b5-hit b5-hit-2"> <div class="b5-hit-kicker">BARRIER</div> <div class="b5-hit-title"> <span class="b5-hit-word">No code</span> <span class="b5-hit-word">required.</span> </div> <div class="b5-hit-strike"> <span>for (const pixel of frame) { ... }</span> </div> </div> <div class="b5-outro"> <div class="b5-outro-tick"></div> <div class="b5-outro-eyebrow">WATCH THIS</div> <div class="b5-outro-title"> Let's get<br>into it. </div> <div class="b5-outro-bar"></div> </div> <style>[data-composition-id=beat-5-pip]{position:absolute;inset:0;overflow:hidden;font-family:Inter,sans-serif}[data-composition-id=beat-5-pip] .b5-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 25% 40%,rgba(217,119,87,.1) 0,transparent 55%),radial-gradient(ellipse at 70% 80%,rgba(40,90,160,.08) 0,transparent 60%),#05080f}[data-composition-id=beat-5-pip] .b5-grid{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 90px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 90px);mask-image:radial-gradient(ellipse at 30% 50%,#000 40%,transparent 85%)}[data-composition-id=beat-5-pip] .b5-stars{position:absolute;inset:0}[data-composition-id=beat-5-pip] .b5-star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff}[data-composition-id=beat-5-pip] .b5-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.55) 95%)}[data-composition-id=beat-5-pip] .b5-pip-halo{position:absolute;top:-100px;right:-100px;width:900px;height:1200px;background:radial-gradient(ellipse at 70% 50%,rgba(217,119,87,.22) 0,rgba(217,119,87,.05) 45%,transparent 70%);filter:blur(30px);pointer-events:none}[data-composition-id=beat-5-pip] .b5-hit{position:absolute;top:50%;left:130px;transform:translateY(-50%);width:1080px;display:flex;flex-direction:column;gap:20px;opacity:0}[data-composition-id=beat-5-pip] .b5-hit-kicker{font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:700;letter-spacing:.42em;color:#d97757;text-shadow:0 0 16px rgba(217,119,87,.6)}[data-composition-id=beat-5-pip] .b5-hit-title{font-size:136px;font-weight:900;line-height:.95;letter-spacing:-.03em;display:flex;flex-wrap:wrap;gap:0 28px}[data-composition-id=beat-5-pip] .b5-hit-word{display:inline-block;background:linear-gradient(180deg,#fff 0,#b8b8b8 62%,#f1f1f1 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 26px rgba(255,255,255,.35),0 0 50px rgba(255,255,255,.14)}[data-composition-id=beat-5-pip] .b5-hit-2 .b5-hit-word:last-child{background:linear-gradient(180deg,#fff 0,#f5b39a 55%,#d97757 100%);-webkit-background-clip:text;background-clip:text}[data-composition-id=beat-5-pip] .b5-hit-sub{margin-top:8px;font-family:"JetBrains Mono",monospace;font-size:28px;font-weight:500;color:rgba(255,255,255,.68);letter-spacing:.02em}[data-composition-id=beat-5-pip] .b5-hit-strike{margin-top:8px;font-family:"JetBrains Mono",monospace;font-size:26px;font-weight:500;color:rgba(255,255,255,.45);letter-spacing:.01em}[data-composition-id=beat-5-pip] .b5-hit-strike span{position:relative;display:inline-block;padding:4px 8px;background:rgba(255,255,255,.03);border-radius:6px}[data-composition-id=beat-5-pip] .b5-hit-strike span::after{content:"";position:absolute;top:50%;left:8px;width:0;height:2px;background:#d97757;box-shadow:0 0 10px #d97757}[data-composition-id=beat-5-pip] .b5-outro{position:absolute;top:50%;left:130px;transform:translateY(-50%);width:1080px;display:flex;flex-direction:column;gap:22px;opacity:0}[data-composition-id=beat-5-pip] .b5-outro-tick{width:80px;height:6px;background:#d97757;border-radius:3px;box-shadow:0 0 18px rgba(217,119,87,.8)}[data-composition-id=beat-5-pip] .b5-outro-eyebrow{font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:700;letter-spacing:.42em;color:#d97757;text-shadow:0 0 16px rgba(217,119,87,.6)}[data-composition-id=beat-5-pip] .b5-outro-title{font-size:160px;font-weight:900;line-height:.92;letter-spacing:-.03em;background:linear-gradient(180deg,#fff 0,#f5b39a 60%,#d97757 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px rgba(255,255,255,.3),0 0 80px rgba(217,119,87,.35)}[data-composition-id=beat-5-pip] .b5-outro-bar{margin-top:8px;width:280px;height:4px;background:linear-gradient(90deg,#d97757,rgba(217,119,87,0));border-radius:2px;box-shadow:0 0 14px rgba(217,119,87,.6)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script> <script> (() => {
         window.__timelines = window.__timelines || {};
         const tl = gsap.timeline({ paused: true });
         const root = '[data-composition-id="beat-5-pip"]';
@@ -395,7 +146,4 @@
         // Duration anchor.
         tl.to({}, { duration: 10.33 }, 0);
         window.__timelines["beat-5-pip"] = tl;
-      })();
-    </script>
-  </div>
-</template>
+      })(); </script> </div> </template> 

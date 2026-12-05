@@ -4,7 +4,7 @@
 
 - **DESIGN.md** — your color palette, font rules, components, Do's/Don'ts. Every creative decision must be grounded in this brand identity. If it says "white backgrounds with purple accent" — plan light scenes, not dark moody ones.
 - **`extracted/asset-descriptions.md`** — read EVERY line. This is your menu of available visuals. Each line describes what the image actually shows (e.g., "translucent ribbons in orange, pink, and purple on white background" or "a high-speed train under a dark starry sky"). Use these descriptions to decide which assets belong in which beat. Assets you don't understand from the description — view them directly before assigning.
-- **[techniques.md](techniques.md)** — 10 visual techniques (SVG path drawing, Canvas 2D art, CSS 3D, per-word typography, Lottie, video compositing, typing effect, variable fonts, MotionPath, velocity transitions). Pick 2-3 per beat and specify them in the storyboard.
+- **[https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)** — 10 visual techniques (SVG path drawing, Canvas 2D art, CSS 3D, per-word typography, Lottie, video compositing, typing effect, variable fonts, MotionPath, velocity transitions). Pick 2-3 per beat and specify them in the storyboard.
 
 The storyboard is the creative north star. It tells the engineer exactly what to build for each beat — mood, camera, animations, transitions, assets, sound. Write it as if you're briefing a motion designer who's never seen the website.
 
@@ -30,7 +30,7 @@ Apple keynote register — economy of words, silence between sentences is a feat
 - Motion should be visible and intentional. Err toward more movement than feels safe — subtle reads as static at 30fps.
 - Use as many captured assets as the creative vision allows. Scatter framework icons around a dashboard. Layer enterprise photos behind stats. Use product screenshots as floating cards. The assets exist — use them generously.
 - Aim for 8-10 visual elements per beat, not 2-3. A great beat has: background texture, midground content, foreground accents, floating decorative elements, animated icons, SVG path drawings, particle effects, typographic details. It should feel DENSE and alive.
-- Use at least 2-3 different techniques from techniques.md per beat — not across the whole video, per beat. Don't default to basic fade/scale/opacity — mix in SVG path drawing, CSS 3D transforms, typing effects, counter animations, canvas procedural art. Each beat should feel like its own visual world.
+- Use at least 2-3 different techniques from https://linnoff88-dev.github.io/arckhe-hyperframes/ per beat — not across the whole video, per beat. Don't default to basic fade/scale/opacity — mix in SVG path drawing, CSS 3D transforms, typing effects, counter animations, canvas procedural art. Each beat should feel like its own visual world.
 
 **Underscore/music direction** (if applicable):
 
@@ -82,7 +82,7 @@ Which narration line plays over this beat.
 
 ### Visual description
 
-What the viewer sees — described cARCKHÉtically, not as CSS specs. Use camera language (pan, zoom, drift, settle). Describe at least 5 visual elements, not just text + background. Think in layers — what's moving in the foreground, midground, background simultaneously?
+What the viewer sees — described cinematically, not as CSS specs. Use camera language (pan, zoom, drift, settle). Describe at least 5 visual elements, not just text + background. Think in layers — what's moving in the foreground, midground, background simultaneously?
 
 ### Mood direction
 
@@ -90,7 +90,7 @@ Cultural and design references, not hex codes:
 
 - "Geometric, rhythmic, precise. Think Josef Albers or Bauhaus color studies."
 - "Warm workspace. Nice notebook energy, not technical blueprint."
-- "CARCKHÉtic title sequence. The kind of opening where you lean forward."
+- "Cinematic title sequence. The kind of opening where you lean forward."
 
 ### Assets
 
@@ -127,7 +127,7 @@ How this beat hands off to the next. Specify the type and parameters.
 **Shader transitions** (choose from `skills/arckhe-hyperframes/references/transitions/shader-transitions.md`):
 
 - Cross-Warp Morph (organic, versatile) — 0.5-0.8s, power2.inOut
-- CARCKHÉtic Zoom (professional momentum) — 0.4-0.6s, power2.inOut
+- Cinematic Zoom (professional momentum) — 0.4-0.6s, power2.inOut
 - Gravitational Lens (otherworldly) — 0.6-1.0s, power2.inOut
 - Glitch (aggressive, high energy) — 0.3-0.5s
 - See `skills/arckhe-hyperframes/references/transitions/shader-setup.md` for the full WebGL boilerplate

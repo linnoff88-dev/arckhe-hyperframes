@@ -21,7 +21,7 @@ Analyze spoken content to determine caption style. If user specifies a style, us
 ]
 ```
 
-For transcription commands, whisper models, external APIs, see [transcript-guide.md](transcript-guide.md).
+For transcription commands, whisper models, external APIs, see [https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/).
 
 ## Style Detection (When No Style Specified)
 
@@ -44,7 +44,7 @@ Scan for words deserving distinct treatment:
 - **Numbers/statistics** — bold weight, accent color
 - **Emotional keywords** — exaggerated animation (overshoot, bounce)
 - **Call-to-action** — highlight, underline, color pop
-- **Marker highlight** — for beyond-color emphasis, see [css-patterns.md](css-patterns.md)
+- **Marker highlight** — for beyond-color emphasis, see [https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)
 
 ## Script-to-Style Mapping
 
@@ -119,9 +119,9 @@ tl.seek(0);
 
 ## Further References
 
-- [dynamic-techniques.md](dynamic-techniques.md) — karaoke, clip-path reveals, slam words, scatter exits, elastic, 3D rotation
-- [transcript-guide.md](transcript-guide.md) — transcription commands, whisper models, external APIs
-- [css-patterns.md](css-patterns.md) — CSS+GSAP marker highlighting (deterministic, fully seekable)
+- [https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/) — karaoke, clip-path reveals, slam words, scatter exits, elastic, 3D rotation
+- [https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/) — transcription commands, whisper models, external APIs
+- [https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/) — CSS+GSAP marker highlighting (deterministic, fully seekable)
 
 ## Constraints
 

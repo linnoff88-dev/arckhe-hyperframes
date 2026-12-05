@@ -1,332 +1,35 @@
-<template id="scene4-felt-it-template">
-  <div
-    data-composition-id="scene4-felt-it"
-    data-start="0"
-    data-width="1080"
-    data-height="1920"
-    data-duration="2.94"
-  >
-    <div class="s4-whip-wrap">
-    <div class="s4-panel">
-      <!-- Top chip: THE PATTERN -->
-      <div class="s4-chip" id="s4-chip">
-        <span class="s4-chip-dot"></span>
-        <span>THE PATTERN</span>
-        <span class="s4-chip-telemetry" id="s4-chip-telemetry">— 09 / 09</span>
-      </div>
-
-      <!-- 3x3 pain-grid — each cell lights up red-orange in sequence -->
-      <div class="s4-grid" id="s4-grid">
-        <div class="s4-cell" data-idx="0"><div class="s4-glyph">&infin;</div><div class="s4-lbl">INFINITE LOOP</div></div>
-        <div class="s4-cell" data-idx="1"><div class="s4-glyph">&times;</div><div class="s4-lbl">ERROR CASCADE</div></div>
-        <div class="s4-cell" data-idx="2"><div class="s4-glyph">&#x27F2;</div><div class="s4-lbl">CONTEXT LOSS</div></div>
-        <div class="s4-cell" data-idx="3"><div class="s4-glyph">&#x25D0;</div><div class="s4-lbl">HALF-RIGHT CODE</div></div>
-        <div class="s4-cell" data-idx="4"><div class="s4-glyph">&hellip;</div><div class="s4-lbl">SILENT FAIL</div></div>
-        <div class="s4-cell" data-idx="5"><div class="s4-glyph">$</div><div class="s4-lbl">TOKEN WASTE</div></div>
-        <div class="s4-cell" data-idx="6"><div class="s4-glyph">&#x21BB;</div><div class="s4-lbl">RETRY HELL</div></div>
-        <div class="s4-cell" data-idx="7"><div class="s4-glyph">&asymp;</div><div class="s4-lbl">PROMPT DRIFT</div></div>
-        <div class="s4-cell" data-idx="8"><div class="s4-glyph">&#x25BC;</div><div class="s4-lbl">DEBUG SPIRAL</div></div>
-        <!-- Scan line swept across the grid just before the payoff -->
-        <div class="s4-scan" id="s4-scan"></div>
-      </div>
-
-      <!-- Sparkline with YOU ARE HERE marker -->
-      <svg
-        class="s4-spark-wrap"
-        viewBox="0 0 1000 140"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          id="s4-spark-path"
-          class="s4-spark-path"
-          d="M 0 110 L 140 108 L 260 104 L 360 100 L 450 92 L 520 82 L 580 68 L 630 50 L 670 30 L 700 16 L 720 10 L 740 16 L 780 36 L 840 70 L 920 96 L 1000 106"
-          fill="none"
-          stroke="#f09025"
-          stroke-width="3.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
-      <div class="s4-spark-arrow" id="s4-spark-arrow">&#x25B2;</div>
-      <div class="s4-spark-label" id="s4-spark-label">YOU ARE HERE</div>
-
-      <!-- Payoff: YOU'VE FELT IT. -->
-      <div class="s4-line1" id="s4-line1">YOU&rsquo;VE</div>
-      <div class="s4-line2" id="s4-line2">FELT IT.</div>
-
-      <!-- Sparks emit on "FELT IT" impact -->
-      <div class="s4-sparks">
-        <div class="s4-spark" id="s4-sp1"></div>
-        <div class="s4-spark" id="s4-sp2"></div>
-        <div class="s4-spark" id="s4-sp3"></div>
-        <div class="s4-spark" id="s4-sp4"></div>
-        <div class="s4-spark" id="s4-sp5"></div>
-        <div class="s4-spark" id="s4-sp6"></div>
-      </div>
-    </div>
-    </div>
-
-    <style>
-      [data-composition-id="scene4-felt-it"] {
-        position: absolute;
-        inset: 0;
-      }
-      [data-composition-id="scene4-felt-it"] .s4-whip-wrap {
-        position: absolute;
-        inset: 0;
-        will-change: transform, filter;
-      }
-      [data-composition-id="scene4-felt-it"] .s4-panel {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 1080px;
-        height: 960px;
-        background: #07121c;
-        overflow: hidden;
-        font-family: "Montserrat", sans-serif;
-      }
-
-      /* Top chip */
-      [data-composition-id="scene4-felt-it"] .s4-chip {
-        position: absolute;
-        top: 44px;
-        left: 50%;
-        transform: translateX(-50%);
-        padding: 14px 26px;
-        border: 2px solid rgba(55, 189, 248, 0.55);
-        background: rgba(13, 32, 49, 0.75);
-        border-radius: 12px;
-        display: inline-flex;
-        align-items: center;
-        gap: 14px;
-        font-family: "Roboto Mono", monospace;
-        font-weight: 500;
-        font-size: 28px;
-        letter-spacing: 0.18em;
-        color: #bcd4e6;
-        white-space: nowrap;
-        opacity: 0;
-      }
-      [data-composition-id="scene4-felt-it"] .s4-chip-dot {
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background: #f09025;
-        box-shadow: 0 0 14px rgba(240, 144, 37, 0.9);
-      }
-      [data-composition-id="scene4-felt-it"] .s4-chip-telemetry {
-        color: #5c7290;
-        font-size: 22px;
-      }
-
-      /* Grid container */
-      [data-composition-id="scene4-felt-it"] .s4-grid {
-        position: absolute;
-        top: 138px;
-        left: 60px;
-        width: 960px;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 18px;
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      [data-composition-id="scene4-felt-it"] .s4-cell {
-        position: relative;
-        height: 168px;
-        padding: 18px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        border: 2px solid rgba(55, 189, 248, 0.22);
-        background: rgba(7, 18, 28, 0.7);
-        border-radius: 18px;
-        box-shadow: inset 0 0 22px rgba(55, 189, 248, 0.08);
-        opacity: 0.55;
-        transition: none;
-      }
-      [data-composition-id="scene4-felt-it"] .s4-cell.lit {
-        border-color: #f09025;
-        background: rgba(240, 144, 37, 0.16);
-        box-shadow:
-          0 0 24px rgba(240, 144, 37, 0.4),
-          inset 0 0 28px rgba(240, 144, 37, 0.25);
-        opacity: 1;
-      }
-      [data-composition-id="scene4-felt-it"] .s4-glyph {
-        font-family: "Roboto Mono", monospace;
-        font-weight: 700;
-        font-size: 62px;
-        line-height: 1;
-        color: rgba(255, 255, 255, 0.55);
-        text-shadow: 0 0 0 transparent;
-        transition: none;
-      }
-      [data-composition-id="scene4-felt-it"] .s4-cell.lit .s4-glyph {
-        color: #ffd9a8;
-        text-shadow: 0 0 18px rgba(240, 144, 37, 0.9);
-      }
-      [data-composition-id="scene4-felt-it"] .s4-lbl {
-        font-family: "Roboto Mono", monospace;
-        font-weight: 500;
-        font-size: 16px;
-        letter-spacing: 0.16em;
-        color: rgba(255, 255, 255, 0.55);
-        text-align: center;
-        white-space: nowrap;
-      }
-      [data-composition-id="scene4-felt-it"] .s4-cell.lit .s4-lbl {
-        color: #f9c38c;
-      }
-
-      /* Scan line swept across the grid on the "all lit" beat */
-      [data-composition-id="scene4-felt-it"] .s4-scan {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 80px;
-        height: 100%;
-        background: linear-gradient(
-          90deg,
-          rgba(55, 189, 248, 0) 0%,
-          rgba(55, 189, 248, 0.55) 50%,
-          rgba(55, 189, 248, 0) 100%
-        );
-        pointer-events: none;
-        opacity: 0;
-        transform: translateX(-100px);
-      }
-
-      /* Sparkline (between grid and payoff) */
-      [data-composition-id="scene4-felt-it"] .s4-spark-wrap {
-        position: absolute;
-        top: 690px;
-        left: 40px;
-        width: 1000px;
-        height: 140px;
-        overflow: visible;
-      }
-      [data-composition-id="scene4-felt-it"] .s4-spark-path {
-        filter: drop-shadow(0 0 8px rgba(240, 144, 37, 0.65));
-        stroke-dasharray: 2000;
-        stroke-dashoffset: 2000;
-      }
-      [data-composition-id="scene4-felt-it"] .s4-spark-arrow {
-        position: absolute;
-        top: 694px;
-        left: 713px;
-        font-size: 32px;
-        color: #f09025;
-        text-shadow: 0 0 14px rgba(240, 144, 37, 0.85);
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      [data-composition-id="scene4-felt-it"] .s4-spark-label {
-        position: absolute;
-        top: 666px;
-        left: 684px;
-        font-family: "Roboto Mono", monospace;
-        font-weight: 700;
-        font-size: 18px;
-        letter-spacing: 0.2em;
-        color: #f09025;
-        text-shadow: 0 0 10px rgba(240, 144, 37, 0.7);
-        opacity: 0;
-        transform: scale(0.7);
-      }
-
-      /* Payoff text */
-      [data-composition-id="scene4-felt-it"] .s4-line1 {
-        position: absolute;
-        top: 828px;
-        left: 60px;
-        font-family: "Montserrat", sans-serif;
-        font-weight: 300;
-        font-size: 52px;
-        letter-spacing: -0.01em;
-        color: #96a2b6;
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      [data-composition-id="scene4-felt-it"] .s4-line2 {
-        position: absolute;
-        top: 828px;
-        left: 270px;
-        font-family: "Montserrat", sans-serif;
-        font-weight: 900;
-        font-size: 110px;
-        line-height: 0.92;
-        letter-spacing: -0.03em;
-        color: #37bdf8;
-        text-shadow:
-          0 0 40px rgba(55, 189, 248, 0),
-          0 6px 0 #07121c,
-          0 14px 40px rgba(0, 0, 0, 0.6);
-        opacity: 0;
-        transform: scale(0.7);
-      }
-
-      /* Sparks radiating from FELT IT */
-      [data-composition-id="scene4-felt-it"] .s4-sparks {
-        position: absolute;
-        top: 820px;
-        left: 240px;
-        width: 720px;
-        height: 140px;
-        pointer-events: none;
-      }
-      [data-composition-id="scene4-felt-it"] .s4-spark {
-        position: absolute;
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: #f09025;
-        box-shadow: 0 0 14px rgba(240, 144, 37, 0.85);
-        opacity: 0;
-      }
-      [data-composition-id="scene4-felt-it"] .s4-spark#s4-sp1 { top: 20%;  left: 10%; }
-      [data-composition-id="scene4-felt-it"] .s4-spark#s4-sp2 { top: 55%;  left: 28%; }
-      [data-composition-id="scene4-felt-it"] .s4-spark#s4-sp3 { top: 12%;  left: 52%; }
-      [data-composition-id="scene4-felt-it"] .s4-spark#s4-sp4 { top: 60%;  left: 72%; }
-      [data-composition-id="scene4-felt-it"] .s4-spark#s4-sp5 { top: 28%;  left: 88%; }
-      [data-composition-id="scene4-felt-it"] .s4-spark#s4-sp6 { top: 72%;  left: 46%; }
-    
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
-    <script>
-      (function () {
+<script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script><template id="scene4-felt-it-template"> <div data-composition-id="scene4-felt-it" data-start="0" data-width="1080" data-height="1920" data-duration="2.94"> <div class="s4-whip-wrap"> <div class="s4-panel"> <div class="s4-chip" id="s4-chip"> <span class="s4-chip-dot"></span> <span>THE PATTERN</span> <span class="s4-chip-telemetry" id="s4-chip-telemetry">— 09 / 09</span> </div> <div class="s4-grid" id="s4-grid"> <div class="s4-cell" data-idx="0"><div class="s4-glyph">&infin;</div><div class="s4-lbl">INFINITE LOOP</div></div> <div class="s4-cell" data-idx="1"><div class="s4-glyph">&times;</div><div class="s4-lbl">ERROR CASCADE</div></div> <div class="s4-cell" data-idx="2"><div class="s4-glyph">&#x27F2;</div><div class="s4-lbl">CONTEXT LOSS</div></div> <div class="s4-cell" data-idx="3"><div class="s4-glyph">&#x25D0;</div><div class="s4-lbl">HALF-RIGHT CODE</div></div> <div class="s4-cell" data-idx="4"><div class="s4-glyph">&hellip;</div><div class="s4-lbl">SILENT FAIL</div></div> <div class="s4-cell" data-idx="5"><div class="s4-glyph">$</div><div class="s4-lbl">TOKEN WASTE</div></div> <div class="s4-cell" data-idx="6"><div class="s4-glyph">&#x21BB;</div><div class="s4-lbl">RETRY HELL</div></div> <div class="s4-cell" data-idx="7"><div class="s4-glyph">&asymp;</div><div class="s4-lbl">PROMPT DRIFT</div></div> <div class="s4-cell" data-idx="8"><div class="s4-glyph">&#x25BC;</div><div class="s4-lbl">DEBUG SPIRAL</div></div> <div class="s4-scan" id="s4-scan"></div> </div> <svg class="s4-spark-wrap" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true"> <path id="s4-spark-path" class="s4-spark-path" d="M 0 110 L 140 108 L 260 104 L 360 100 L 450 92 L 520 82 L 580 68 L 630 50 L 670 30 L 700 16 L 720 10 L 740 16 L 780 36 L 840 70 L 920 96 L 1000 106" fill="none" stroke="#f09025" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/> </svg> <div class="s4-spark-arrow" id="s4-spark-arrow">&#x25B2;</div> <div class="s4-spark-label" id="s4-spark-label">YOU ARE HERE</div> <div class="s4-line1" id="s4-line1">YOU&rsquo;VE</div> <div class="s4-line2" id="s4-line2">FELT IT.</div> <div class="s4-sparks"> <div class="s4-spark" id="s4-sp1"></div> <div class="s4-spark" id="s4-sp2"></div> <div class="s4-spark" id="s4-sp3"></div> <div class="s4-spark" id="s4-sp4"></div> <div class="s4-spark" id="s4-sp5"></div> <div class="s4-spark" id="s4-sp6"></div> </div> </div> </div> <style>[data-composition-id=scene4-felt-it]{position:absolute;inset:0}[data-composition-id=scene4-felt-it] .s4-whip-wrap{position:absolute;inset:0;will-change:transform,filter}[data-composition-id=scene4-felt-it] .s4-panel{position:absolute;top:0;left:0;width:1080px;height:960px;background:#07121c;overflow:hidden;font-family:Montserrat,sans-serif}[data-composition-id=scene4-felt-it] .s4-chip{position:absolute;top:44px;left:50%;transform:translateX(-50%);padding:14px 26px;border:2px solid rgba(55,189,248,.55);background:rgba(13,32,49,.75);border-radius:12px;display:inline-flex;align-items:center;gap:14px;font-family:"Roboto Mono",monospace;font-weight:500;font-size:28px;letter-spacing:.18em;color:#bcd4e6;white-space:nowrap;opacity:0}[data-composition-id=scene4-felt-it] .s4-chip-dot{width:12px;height:12px;border-radius:50%;background:#f09025;box-shadow:0 0 14px rgba(240,144,37,.9)}[data-composition-id=scene4-felt-it] .s4-chip-telemetry{color:#5c7290;font-size:22px}[data-composition-id=scene4-felt-it] .s4-grid{position:absolute;top:138px;left:60px;width:960px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;opacity:0;transform:translateY(20px)}[data-composition-id=scene4-felt-it] .s4-cell{position:relative;height:168px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:2px solid rgba(55,189,248,.22);background:rgba(7,18,28,.7);border-radius:18px;box-shadow:inset 0 0 22px rgba(55,189,248,.08);opacity:.55;transition:none}[data-composition-id=scene4-felt-it] .s4-cell.lit{border-color:#f09025;background:rgba(240,144,37,.16);box-shadow:0 0 24px rgba(240,144,37,.4),inset 0 0 28px rgba(240,144,37,.25);opacity:1}[data-composition-id=scene4-felt-it] .s4-glyph{font-family:"Roboto Mono",monospace;font-weight:700;font-size:62px;line-height:1;color:rgba(255,255,255,.55);text-shadow:0 0 0 transparent;transition:none}[data-composition-id=scene4-felt-it] .s4-cell.lit .s4-glyph{color:#ffd9a8;text-shadow:0 0 18px rgba(240,144,37,.9)}[data-composition-id=scene4-felt-it] .s4-lbl{font-family:"Roboto Mono",monospace;font-weight:500;font-size:16px;letter-spacing:.16em;color:rgba(255,255,255,.55);text-align:center;white-space:nowrap}[data-composition-id=scene4-felt-it] .s4-cell.lit .s4-lbl{color:#f9c38c}[data-composition-id=scene4-felt-it] .s4-scan{position:absolute;top:0;left:0;width:80px;height:100%;background:linear-gradient(90deg,rgba(55,189,248,0) 0,rgba(55,189,248,.55) 50%,rgba(55,189,248,0) 100%);pointer-events:none;opacity:0;transform:translateX(-100px)}[data-composition-id=scene4-felt-it] .s4-spark-wrap{position:absolute;top:690px;left:40px;width:1000px;height:140px;overflow:visible}[data-composition-id=scene4-felt-it] .s4-spark-path{filter:drop-shadow(0 0 8px rgba(240, 144, 37, .65));stroke-dasharray:2000;stroke-dashoffset:2000}[data-composition-id=scene4-felt-it] .s4-spark-arrow{position:absolute;top:694px;left:713px;font-size:32px;color:#f09025;text-shadow:0 0 14px rgba(240,144,37,.85);opacity:0;transform:translateY(30px)}[data-composition-id=scene4-felt-it] .s4-spark-label{position:absolute;top:666px;left:684px;font-family:"Roboto Mono",monospace;font-weight:700;font-size:18px;letter-spacing:.2em;color:#f09025;text-shadow:0 0 10px rgba(240,144,37,.7);opacity:0;transform:scale(.7)}[data-composition-id=scene4-felt-it] .s4-line1{position:absolute;top:828px;left:60px;font-family:Montserrat,sans-serif;font-weight:300;font-size:52px;letter-spacing:-.01em;color:#96a2b6;opacity:0;transform:translateY(14px)}[data-composition-id=scene4-felt-it] .s4-line2{position:absolute;top:828px;left:270px;font-family:Montserrat,sans-serif;font-weight:900;font-size:110px;line-height:.92;letter-spacing:-.03em;color:#37bdf8;text-shadow:0 0 40px rgba(55,189,248,0),0 6px 0 #07121c,0 14px 40px rgba(0,0,0,.6);opacity:0;transform:scale(.7)}[data-composition-id=scene4-felt-it] .s4-sparks{position:absolute;top:820px;left:240px;width:720px;height:140px;pointer-events:none}[data-composition-id=scene4-felt-it] .s4-spark{position:absolute;width:10px;height:10px;border-radius:50%;background:#f09025;box-shadow:0 0 14px rgba(240,144,37,.85);opacity:0}[data-composition-id=scene4-felt-it] .s4-spark#s4-sp1{top:20%;left:10%}[data-composition-id=scene4-felt-it] .s4-spark#s4-sp2{top:55%;left:28%}[data-composition-id=scene4-felt-it] .s4-spark#s4-sp3{top:12%;left:52%}[data-composition-id=scene4-felt-it] .s4-spark#s4-sp4{top:60%;left:72%}[data-composition-id=scene4-felt-it] .s4-spark#s4-sp5{top:28%;left:88%}[data-composition-id=scene4-felt-it] .s4-spark#s4-sp6{top:72%;left:46%}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script> <script> (function () {
         const tl = gsap.timeline({ paused: true });
         const scope = '[data-composition-id="scene4-felt-it"] ';
         const DUR = 2.94;
@@ -519,7 +222,4 @@
 
         window.__timelines = window.__timelines || {};
         window.__timelines["scene4-felt-it"] = tl;
-      })();
-    </script>
-  </div>
-</template>
+      })(); </script> </div> </template> 

@@ -20,7 +20,7 @@ The workflow has 7 steps. Each produces an artifact that gates the next.
 
 ## Step 1: Capture & Understand
 
-**Read:** [references/step-1-capture.md](references/step-1-capture.md)
+**Read:** [https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)
 
 Run the capture, read the extracted data, and build a working summary using the write-down-and-forget method.
 
@@ -30,7 +30,7 @@ Run the capture, read the extracted data, and build a working summary using the 
 
 ## Step 2: Write DESIGN.md
 
-**Read:** [references/step-2-design.md](references/step-2-design.md)
+**Read:** [https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)
 
 Write a simple brand reference for the captured website. 6 sections, ~90 lines. This is a cheat sheet, not the creative plan — that comes in Step 4.
 
@@ -40,7 +40,7 @@ Write a simple brand reference for the captured website. 6 sections, ~90 lines. 
 
 ## Step 3: Write SCRIPT
 
-**Read:** [references/step-3-script.md](references/step-3-script.md)
+**Read:** [https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)
 
 Write the narration script. The story backbone. Scene durations come from the narration, not from guessing.
 
@@ -50,7 +50,7 @@ Write the narration script. The story backbone. Scene durations come from the na
 
 ## Step 4: Write STORYBOARD
 
-**Read:** [references/step-4-storyboard.md](references/step-4-storyboard.md)
+**Read:** [https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)
 
 Write per-beat creative direction: mood, camera, animations, transitions, assets, depth layers, SFX. This is the creative north star — the document the engineer follows to build each composition.
 
@@ -60,7 +60,7 @@ Write per-beat creative direction: mood, camera, animations, transitions, assets
 
 ## Step 5: Generate VO + Map Timing
 
-**Read:** [references/step-5-vo.md](references/step-5-vo.md)
+**Read:** [https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)
 
 Generate TTS audio, transcribe for word-level timestamps, and map timestamps to beats. Update STORYBOARD.md with real durations.
 
@@ -71,7 +71,7 @@ Generate TTS audio, transcribe for word-level timestamps, and map timestamps to 
 ## Step 6: Build Compositions
 
 **Read:** The `/hyperframes` skill (invoke it — every rule matters)
-**Read:** [references/step-6-build.md](references/step-6-build.md)
+**Read:** [https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)
 
 Build each composition following the storyboard. After each one: self-review for layout, asset placement, and animation quality.
 
@@ -81,7 +81,7 @@ Build each composition following the storyboard. After each one: self-review for
 
 ## Step 7: Validate & Deliver
 
-**Read:** [references/step-7-validate.md](references/step-7-validate.md)
+**Read:** [https://linnoff88-dev.github.io/arckhe-hyperframes/](https://linnoff88-dev.github.io/arckhe-hyperframes/)
 
 Lint, validate, preview. Create a HANDOFF.md for multi-session continuity.
 
@@ -111,11 +111,11 @@ Lint, validate, preview. Create a HANDOFF.md for multi-session continuity.
 
 | File                                                    | When to read                                                                                                                                                   |
 | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [step-1-capture.md](references/step-1-capture.md)       | Step 1 — reading captured data                                                                                                                                 |
-| [step-2-design.md](references/step-2-design.md)         | Step 2 — writing DESIGN.md                                                                                                                                     |
-| [step-3-script.md](references/step-3-script.md)         | Step 3 — writing the narration script                                                                                                                          |
-| [step-4-storyboard.md](references/step-4-storyboard.md) | Step 4 — per-beat creative direction                                                                                                                           |
-| [step-5-vo.md](references/step-5-vo.md)                 | Step 5 — TTS, transcription, timing                                                                                                                            |
-| [step-6-build.md](references/step-6-build.md)           | Step 6 — building compositions with self-review                                                                                                                |
-| [step-7-validate.md](references/step-7-validate.md)     | Step 7 — lint, validate, preview, handoff                                                                                                                      |
-| [techniques.md](references/techniques.md)               | Steps 4 & 6 — 10 visual techniques with code patterns (SVG drawing, Canvas 2D, 3D, typography, Lottie, video, typing, variable fonts, MotionPath, transitions) |
+| [step-1-capture.md](https://linnoff88-dev.github.io/arckhe-hyperframes/)       | Step 1 — reading captured data                                                                                                                                 |
+| [step-2-design.md](https://linnoff88-dev.github.io/arckhe-hyperframes/)         | Step 2 — writing DESIGN.md                                                                                                                                     |
+| [step-3-script.md](https://linnoff88-dev.github.io/arckhe-hyperframes/)         | Step 3 — writing the narration script                                                                                                                          |
+| [step-4-storyboard.md](https://linnoff88-dev.github.io/arckhe-hyperframes/) | Step 4 — per-beat creative direction                                                                                                                           |
+| [step-5-vo.md](https://linnoff88-dev.github.io/arckhe-hyperframes/)                 | Step 5 — TTS, transcription, timing                                                                                                                            |
+| [step-6-build.md](https://linnoff88-dev.github.io/arckhe-hyperframes/)           | Step 6 — building compositions with self-review                                                                                                                |
+| [step-7-validate.md](https://linnoff88-dev.github.io/arckhe-hyperframes/)     | Step 7 — lint, validate, preview, handoff                                                                                                                      |
+| [techniques.md](https://linnoff88-dev.github.io/arckhe-hyperframes/)               | Steps 4 & 6 — 10 visual techniques with code patterns (SVG drawing, Canvas 2D, 3D, typography, Lottie, video, typing, variable fonts, MotionPath, transitions) |

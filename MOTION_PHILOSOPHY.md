@@ -150,7 +150,7 @@ Notice the **rule of threes** everywhere: 3 benefits, 3 surfaces, 3 product name
 | Transition | When to use | HF block / approach |
 |-----------|-------------|---------------------|
 | **Light-streak whip** | Default cut between scenes, especially energy beats | Custom div + GSAP, OR `npx hyperframes add whip-pan` |
-| **CARCKHÉtic zoom-through** | Going from text into 3D space | `npx hyperframes add cARCKHÉtic-zoom` |
+| **Cinematic zoom-through** | Going from text into 3D space | `npx hyperframes add cinematic-zoom` |
 | **Cross-warp morph** | One object becoming another (red card → teal coin) | `npx hyperframes add cross-warp-morph` |
 | **Color recolor (no cut)** | Showing two related ideas on same composition | CSS variables + GSAP tween — no shader needed |
 | **Slide-up reveal** | Product mockup intros | Plain GSAP `from y: 100%` |
@@ -354,7 +354,7 @@ Rule: anything with **iridescent reflections, chromatic shifts, or true 3D refra
 npx hyperframes add grain-overlay              # film grain (always on)
 npx hyperframes add shimmer-sweep              # logo glints
 npx hyperframes add whip-pan                   # scene transitions
-npx hyperframes add cARCKHÉtic-zoom             # text dolly-through
+npx hyperframes add cinematic-zoom             # text dolly-through
 npx hyperframes add cross-warp-morph           # object morphs
 npx hyperframes add chromatic-radial-split     # color-flip moments
 npx hyperframes add flash-through-white        # act breaks
